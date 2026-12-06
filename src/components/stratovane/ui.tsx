@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Uppercase kicker label used above every section title. */
@@ -11,7 +10,7 @@ export function Kicker({ children }: { children: ReactNode }) {
   );
 }
 
-/** STRATOVANE mark: a finned enclosure with one hot fin. */
+/** Cryostat Inc. mark: a finned enclosure with one hot fin. */
 export function VaneMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={cn("shrink-0", className)}>
@@ -104,35 +103,15 @@ export function NumberField({
           }
         }}
         className={cn(
-          "h-8 w-[92px] rounded-[3px] border border-zinc-300 bg-white pr-[46px] text-right font-mono text-[13px] tabular-nums text-zinc-950 outline-none transition-colors",
+          "h-11 w-[92px] rounded-[3px] border border-zinc-300 bg-white pr-9 text-right font-mono text-[13px] tabular-nums text-zinc-950 outline-none transition-colors",
           "hover:border-zinc-400 focus:border-zinc-900 focus:bg-white"
         )}
       />
       {unit ? (
-        <span className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 text-[10px] font-medium text-zinc-400">
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-medium text-zinc-400">
           {unit}
         </span>
       ) : null}
-      <span className="absolute right-0 top-0 flex h-full w-6 flex-col overflow-hidden rounded-r-[3px] border-l border-zinc-200">
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={() => bump(1, 1)}
-          className="flex h-1/2 items-center justify-center text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
-        >
-          <ChevronUp className="h-3 w-3" />
-        </button>
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={() => bump(-1, 1)}
-          className="flex h-1/2 items-center justify-center border-t border-zinc-200 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
-        >
-          <ChevronDown className="h-3 w-3" />
-        </button>
-      </span>
     </div>
   );
 }
@@ -176,6 +155,24 @@ export function MonoStat({ label, value, hint }: { label: string; value: string;
       <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">{label}</p>
       <p className="mt-0.5 font-mono text-sm font-medium tabular-nums text-zinc-900">{value}</p>
       {hint ? <p className="text-[11px] text-zinc-400">{hint}</p> : null}
+    </div>
+  );
+}
+
+/** Inline amber marker for content the team still has to supply. */
+export function Placeholder({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded-sm bg-amber-100 px-1.5 py-0.5 text-[0.95em] font-medium text-amber-900">
+      {children}
+    </span>
+  );
+}
+
+/** Block-level placeholder for longer missing content. */
+export function PlaceholderBlock({ children }: { children: ReactNode }) {
+  return (
+    <div className="rounded-md border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm leading-relaxed text-amber-900">
+      {children}
     </div>
   );
 }

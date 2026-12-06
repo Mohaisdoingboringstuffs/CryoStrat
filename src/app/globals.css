@@ -120,3 +120,33 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+/* Editorial layer: a warmer, more deliberate surface than the default dashboard treatment. */
+:root {
+  --paper: #f7f6f2;
+  --ink: #171717;
+  --muted-ink: #5f625f;
+  --line: #deddd7;
+  --signal: #c85b28;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "ss01" 1, "cv11" 1;
+}
+main { position: relative; }
+main::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(23, 23, 23, 0.045);
+  pointer-events: none;
+}
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: #f1b08e; color: #171717; }

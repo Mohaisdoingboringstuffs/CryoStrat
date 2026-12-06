@@ -46,7 +46,7 @@ const TOOLTIP_STYLE = {
   boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
 } as const;
 
-function useDebounced(value: unknown, ms: number) {
+function useDebounced<T>(value: T, ms: number): T {
   const [v, setV] = useState(value);
   useEffect(() => {
     const t = setTimeout(() => setV(value), ms);
@@ -262,7 +262,7 @@ export default function Simulator({ meta }: Props) {
                   onClick={() => toggleMaterial(m.id)}
                   aria-pressed={on}
                   className={cn(
-                    "group flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors",
+                    "group flex min-h-11 items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors",
                     on
                       ? "border-zinc-800 bg-zinc-950 text-white"
                       : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
@@ -430,7 +430,7 @@ export default function Simulator({ meta }: Props) {
             key={key}
             onClick={() => setLab(key)}
             className={cn(
-              "-mb-px border-b-2 px-3 py-2 text-sm transition-colors",
+              "-mb-px inline-flex min-h-11 items-center border-b-2 px-3 py-2 text-sm transition-colors",
               lab === key
                 ? "border-orange-600 font-medium text-zinc-950"
                 : "border-transparent text-zinc-500 hover:text-zinc-800"
@@ -578,7 +578,7 @@ function SpectralPanel({ selected }: { selected: string[] }) {
       <ErrorNote message={err} />
       <ChartFrame
         title="Spectral emissivity (thermal infrared)"
-        caption="The shaded band is the 8-13 µm atmospheric window, the only clear channel to space. High emissivity inside the window is what makes a surface a good radiator; what happens outside the window barely matters for heat rejection."
+        caption="The shaded band is the 8-13 µm atmospheric window, the main clear channel to space. High emissivity inside the window is what makes a surface a good radiator; what happens outside the window matters less for heat rejection."
       >
         <div className="h-[320px]">
           <ResponsiveContainer width="100%" height="100%">
@@ -700,7 +700,7 @@ function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm:
             <select
               value={activeMaterial}
               onChange={(e) => setMaterial(e.target.value)}
-              className="mt-1 block h-8 w-56 rounded-[3px] border border-zinc-300 bg-white px-2 text-sm text-zinc-900 outline-none transition-colors hover:border-zinc-400 focus:border-zinc-900"
+              className="mt-1 block h-11 w-56 rounded-[3px] border border-zinc-300 bg-white px-2 text-sm text-zinc-900 outline-none transition-colors hover:border-zinc-400 focus:border-zinc-900"
             >
               {materialList.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -736,7 +736,7 @@ function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm:
           <button
             onClick={runMC}
             disabled={running}
-            className="inline-flex items-center gap-2 rounded-md bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {running && <Spinner className="border-zinc-600 border-t-white" />}
             {running ? "Running…" : "Run Monte Carlo"}
@@ -833,7 +833,7 @@ function BenchmarkPanel() {
     <div className="space-y-6">
       <ChartFrame
         title="Reproduction of the CSIC ground test (Díaz-Lobo et al. 2024)"
-        caption="This is a validation exercise, not a tuning target: the paper's 8.0 °C is vs an insulated empty-box reference and its 175 W/m² is a calculated peak at the hot surface with an assumed h = 12 W/m²K. Neither definition matches a bare-Al contrast at ambient, so the residual gap is expected and documented rather than tuned away."
+        caption="This is a benchmark exercise, not a tuning target: the paper's 8.0 °C is vs an insulated empty-box reference and its 175 W/m² is a calculated peak at the hot surface with an assumed h = 12 W/m²K. Neither definition matches a bare-Al contrast at ambient, so the residual gap is expected and documented rather than tuned away."
       >
         <div className="overflow-x-auto px-2">
           <table className="w-full min-w-[560px] border-collapse text-sm">
@@ -924,7 +924,7 @@ function ExperimentPanel() {
       <ErrorNote message={err} />
       <section className="rounded-lg border border-zinc-200 bg-white px-5 py-4">
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex cursor-pointer items-center rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-500">
+          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-500">
             Upload test CSV
             <input
               type="file"
@@ -939,7 +939,7 @@ function ExperimentPanel() {
           <button
             onClick={loadExample}
             disabled={busy}
-            className="rounded-md bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-200 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center rounded-md bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-200 disabled:opacity-50"
           >
             Load synthetic example
           </button>

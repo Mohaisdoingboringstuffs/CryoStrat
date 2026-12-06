@@ -1,7 +1,13 @@
 {
   "note": "PROJECT ACTIVITY LOG. Real, dated milestones. Newest first. Add entries as work happens; the site renders this file verbatim.",
-  "updated": "2026-10-18",
+  "updated": "2026-12-06",
   "entries": [
+    {
+      "date": "2026-12-06",
+      "tag": "SITE",
+      "title": "Site v3: Cryostat Inc. startup reframe with real routes",
+      "detail": "Public site rebuilt around Cryostat Inc. and the STRATOVANE product story. Added /product, /markets, /proof, /progress, /team and /contact routes; startup narrative, market/beachhead framing, full limitations, glossary and team content. Team and activity data now import at build time so those pages work when the Flask service is offline. Unknown business, market and team content is marked [TEAM TO PROVIDE] rather than filled in."
+    },
     {
       "date": "2026-10-18",
       "tag": "SITE",
@@ -12,7 +18,7 @@
       "date": "2026-10-18",
       "tag": "SITE",
       "title": "Website v2 rebuilt: minimal UI, live simulator, team and activity pages",
-      "detail": "Frontend rebuilt around the honest model: real altitude-sweep curves, convection transparency (h is now displayed), day/night shading with the 0 C lower-limit line, material picker with alpha/epsilon shown. Backend remains Python (Flask) running the validated heat-balance model."
+      "detail": "Frontend rebuilt around the honest model: real altitude-sweep curves, convection transparency (h is now displayed), day/night shading with the 0 C lower-limit line, material picker with alpha/epsilon shown. Backend remains Python (Flask) running the benchmarked heat-balance model."
     },
     {
       "date": "2026-10-18",
@@ -29,7 +35,7 @@
     {
       "date": "2026-10-17",
       "tag": "AUDIT",
-      "title": "Full submission audit completed: 35 claims tracked, 23 verified, 13 corrections",
+      "title": "Full submission audit completed: 35 claims tracked, 23 verified, 12 corrections",
       "detail": "Line-by-line audit against the CSIC paper (Diaz-Lobo 2024), the official Lean Canvas template, and online sources. Key corrections: 20 km is ~2x jet cruise altitude (not 6x); the 8.0 C result is vs an insulated reference box; 17 g/m2 is a NET mass gain; the Chinese film result is a 2023 stratospheric flight test (15.4 C below control), not a blimp; AeroVironment reference replaced."
     },
     {
@@ -54,7 +60,7 @@
       "date": "2026-10-15",
       "tag": "EXPERIMENT",
       "title": "Competitor verification: Beihang metamaterial film",
-      "detail": "Fu et al. 2023 verified real: ground tests in Tianjin (6.7 C noon specimen delta) and stratospheric flight experiments with maximum temperature 15.4 C below control. Best competing result, and it is a bonded layer that can delaminate; STRATOVANE grows the surface instead of gluing it."
+      "detail": "Fu et al. 2023 verified real: ground tests in Tianjin (6.7 C noon specimen delta) and stratospheric flight experiments with maximum temperature 15.4 C below control. Strongest competing result found, and it is a bonded layer that can delaminate; STRATOVANE is designed to grow the surface instead of gluing it."
     }
   ]
 }

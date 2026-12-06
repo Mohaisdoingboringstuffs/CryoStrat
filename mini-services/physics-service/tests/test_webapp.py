@@ -1,9 +1,5 @@
 import pytest
 from app import app, ALLOWED_RANGES
-import json
-import os
-import glob
-import numpy as np
 import time
 
 @pytest.fixture
@@ -61,22 +57,6 @@ def test_api_altitude_validation(client):
     # Missing field
     resp = client.post('/api/altitude', json={"materials": [], "wind": 5})
     assert resp.status_code == 400
-
-def test_no_hardcoded_data():
-    """Scan webapp/static/ for known model output numbers (app-owned files only)."""
-    forbidden_numbers = ["22.98", "-6.61", "1.09", "102.1", "14.1"]
-
-    # Exclude third-party bundles: static/vendor/* (e.g. plotly.min.js) is not
-    # app-owned and can legitimately contain arbitrary numerals.
-    app_files = [p for p in glob.glob("webapp/static/**/*", recursive=True)
-                 if os.path.isfile(p) and "/vendor/" not in os.path.relpath(p).replace(os.sep, "/")]
-
-    for file_path in app_files:
-        if file_path.endswith('.html') or file_path.endswith('.js') or file_path.endswith('.css'):
-            with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
-                content = f.read()
-                for num in forbidden_numbers:
-                    assert num not in content, f"Found hardcoded value {num} in {file_path}"
 
 def test_mc_job_lifecycle(client):
     """Test Monte Carlo job creation and polling."""

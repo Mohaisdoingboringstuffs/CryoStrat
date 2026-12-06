@@ -1,42 +1,28 @@
-"use client";
+import type { ActivityData } from "@/lib/strato-api";
+import { Kicker, SectionTitle, TagChip } from "./ui";
 
-import { useEffect, useState } from "react";
-import { ActivityData, api } from "@/lib/strato-api";
-import { ErrorNote, Kicker, SectionTitle, TagChip } from "./ui";
-
-export default function Activity() {
-  const [data, setData] = useState<ActivityData | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    api
-      .activity()
-      .then((d) => alive && setData(d))
-      .catch((e) => alive && setErr(e.message));
-    return () => {
-      alive = false;
-    };
-  }, []);
-
+/**
+ * Static activity log. The entries are imported at build time from
+ * mini-services/physics-service/data/activity.json so this page works without
+ * the Flask service. The JSON file stays the canonical editable source.
+ */
+export default function Activity({ data }: { data: ActivityData }) {
   return (
     <div>
       <Kicker>Activity log</Kicker>
       <SectionTitle
-        sub={`Dated engineering record: audits, model changes, verifications and site updates. ${
-          data?.updated ? `Last updated ${data.updated}.` : ""
+        sub={`Dated engineering record: audits, model changes, verifications and site updates${
+          data.updated ? `. Last updated ${data.updated}.` : "."
         }`}
       >
         Work in the open
       </SectionTitle>
 
-      <ErrorNote message={err} />
-
-      {data?.note && <p className="mb-6 text-xs text-zinc-400">{data.note}</p>}
+      {data.note && <p className="mb-6 text-xs text-zinc-400">{data.note}</p>}
 
       <ol className="relative space-y-8 border-l border-zinc-200 pl-6">
-        {(data?.entries ?? []).map((e, i) => (
-          <li key={i} className="relative">
+        {data.entries.map((e, i) => (
+          <li key={`${e.date}-${i}`} className="relative">
             <span
               aria-hidden
               className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full border-2 border-white"
@@ -61,8 +47,8 @@ export default function Activity() {
             <p className="mt-1 max-w-3xl text-sm leading-relaxed text-zinc-600">{e.detail}</p>
           </li>
         ))}
-        {(!data || data.entries.length === 0) && !err && (
-          <li className="text-sm text-zinc-400">Loading log…</li>
+        {data.entries.length === 0 && (
+          <li className="text-sm text-zinc-400">No activity entries yet.</li>
         )}
       </ol>
     </div>

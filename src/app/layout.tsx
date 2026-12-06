@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import SiteHeader from "@/components/stratovane/site-header";
+import SiteFooter from "@/components/stratovane/site-footer";
+import { CATEGORY, COMPANY, PRODUCT, TAGLINE } from "@/lib/brand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,29 +17,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "STRATOVANE · Passive Thermal Control for Stratospheric Avionics",
-  description:
-    "Interactive heat-balance simulator for an anodic-alumina-cooled stratospheric avionics enclosure. Verified against CSIC and DLR literature. Conrad Challenge project.",
+  title: `${COMPANY} · ${TAGLINE}`,
+  description: `${COMPANY} is developing ${PRODUCT}, a passive radiative cooling treatment for electronics enclosures. Explore the product, markets, live heat-balance model, literature benchmark and limitations.`,
   keywords: [
-    "STRATOVANE",
-    "radiative cooling",
+    COMPANY,
+    PRODUCT,
+    "passive radiative cooling",
+    "electronics cooling",
+    "thermal management",
     "anodic alumina",
-    "stratospheric",
-    "HALE",
-    "passive thermal control",
     "Conrad Challenge",
+    CATEGORY,
   ],
-  authors: [{ name: "STRATOVANE Team" }],
+  authors: [{ name: COMPANY }],
   openGraph: {
-    title: "STRATOVANE",
+    title: `${COMPANY} · ${TAGLINE}`,
     description:
-      "Passive thermal control for stratospheric avionics. Live physics simulator, team roster and open activity log.",
+      "Passive radiative cooling for electronics. Product, markets, live model and honest limitations.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "STRATOVANE",
-    description: "Passive thermal control for stratospheric avionics.",
+    title: COMPANY,
+    description: TAGLINE,
   },
 };
 
@@ -48,9 +51,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-white text-zinc-950 antialiased`}
       >
-        {children}
+        <SiteHeader />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+          {children}
+        </main>
+        <SiteFooter />
         <Toaster />
       </body>
     </html>
