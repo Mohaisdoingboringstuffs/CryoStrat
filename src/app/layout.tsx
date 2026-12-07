@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-import SiteHeader from "@/components/stratovane/site-header";
-import SiteFooter from "@/components/stratovane/site-footer";
+import SiteHeader from "@/components/stratotherm/site-header";
+import SiteFooter from "@/components/stratotherm/site-footer";
 import { CATEGORY, COMPANY, PRODUCT, TAGLINE } from "@/lib/brand";
 
 const plexSans = IBM_Plex_Sans({

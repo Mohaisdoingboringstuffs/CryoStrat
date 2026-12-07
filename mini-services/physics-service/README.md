@@ -1,8 +1,8 @@
-# STRATOVANE — Thermal Model & Website
+# StratoTherm — Thermal Model & Website
 
-Live simulator for the STRATOVANE passive radiative cooling concept
+Live simulator for the StratoTherm passive radiative cooling concept
 (anodic porous alumina on a stratospheric avionics enclosure), part of the
-Cryostat Inc. public site.
+CryoStrat Inc. public site.
 
 ## Architecture
 

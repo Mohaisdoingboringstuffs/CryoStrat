@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 type Props = { meta: Meta | null };
 
 const DEFAULT_SELECTED = [
-  "STRATOVANE_AAO_LITERATURE",
+  "STRATOTHERM_AAO_LITERATURE",
   "BARE_ALUMINUM_OXIDIZED",
   "ANODIZED_AL_DLR_2022",
   "WHITE_REFERENCE_PLACEHOLDER",
@@ -623,7 +623,7 @@ function SpectralPanel({ selected }: { selected: string[] }) {
 function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm: number }) {
   const [n, setN] = useState(2000);
   const [seed, setSeed] = useState(42);
-  const [material, setMaterial] = useState<string>("STRATOVANE_AAO_LITERATURE");
+  const [material, setMaterial] = useState<string>("STRATOTHERM_AAO_LITERATURE");
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<Awaited<ReturnType<typeof api.job>> | null>(null);
   const [tornado, setTornado] = useState<Awaited<ReturnType<typeof api.sensitivity>> | null>(null);
@@ -634,7 +634,7 @@ function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm:
   // Derived: falls back to the project surface when the stored id is unavailable.
   const activeMaterial = materialList.some((m) => m.id === material)
     ? material
-    : "STRATOVANE_AAO_LITERATURE";
+    : "STRATOTHERM_AAO_LITERATURE";
 
   // tornado (one-at-a-time sensitivity)
   useEffect(() => {
@@ -989,8 +989,8 @@ const SHORT_NAMES: Record<string, string> = {
   BARE_ALUMINUM_ROUGH: "Bare Al · rough",
   WHITE_REFERENCE_PLACEHOLDER: "White paint ref",
   AAO_AL_DIAZ_LOBO: "AAO (CSIC lit.)",
-  STRATOVANE_AAO_LITERATURE: "STRATOVANE AAO",
-  STRATOVANE_AAO_MEASURED: "AAO (measured)",
+  STRATOTHERM_AAO_LITERATURE: "StratoTherm AAO",
+  STRATOTHERM_AAO_MEASURED: "AAO (measured)",
   AAO_OPTIONAL_RS94: "AAO opt. Rs94",
   AAO_OPTIONAL_EPS97: "AAO opt. ε97",
   ANODIZED_AL_DLR_2022: "Anodized Al (DLR)",

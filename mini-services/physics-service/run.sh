@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the STRATOVANE physics service (Flask) on port 5001.
+# Start the StratoTherm physics service (Flask) on port 5001.
 cd "$(dirname "$0")"
 export PYTHONPATH="$(pwd)"
 PY=python3

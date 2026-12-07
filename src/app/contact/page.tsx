@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { Kicker, SectionTitle } from "@/components/stratovane/ui";
+import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
 import { COMPANY, CONTACT_EMAIL, CONTACT_PHONE, PRODUCT } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: `Contact · ${COMPANY}`,
   description:
-    "Contact Cryostat Inc. about pilot projects, technical review, investment or the STRATOVANE passive cooling concept.",
+    "Contact CryoStrat Inc. about pilot projects, technical review, investment or the StratoTherm passive cooling concept.",
 };
 
 const INQUIRIES = [
@@ -19,7 +19,7 @@ const INQUIRIES = [
   {
     title: "Technical review",
     body: "You work on heat transfer, radiative cooling, avionics or materials and want to challenge the model or the assumptions.",
-    subject: "Technical review of the STRATOVANE model",
+    subject: "Technical review of the StratoTherm model",
   },
   {
     title: "Investment or support",

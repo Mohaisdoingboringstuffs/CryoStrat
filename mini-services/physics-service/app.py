@@ -121,7 +121,7 @@ def run_mc_job(job_id, cfg, material, altitude, n, seed):
 def index():
     """Service root. The website lives in the Next.js app; this is the API."""
     return jsonify({
-        "service": "STRATOVANE physics service",
+        "service": "StratoTherm physics service",
         "status": "ok",
         "version": MODEL_VERSION,
         "commit": GIT_COMMIT,
@@ -167,7 +167,7 @@ def api_meta():
             # lab spectrum. Keep it out of the public picker until the team has
             # real spectrophotometer / FTIR data to attach to it.
             for mid, m in mats.items()
-            if mid != "STRATOVANE_AAO_MEASURED"
+            if mid != "STRATOTHERM_AAO_MEASURED"
         ],
         "defaults": {
             "altitude": 20000,
@@ -543,7 +543,7 @@ def api_experiment_upload():
     try:
         # Save to a system temp dir (NOT the publicly served static folder) and
         # always delete, including on parse failure.
-        fd, tmp_path = tempfile.mkstemp(suffix=".csv", prefix="stratovane_upload_")
+        fd, tmp_path = tempfile.mkstemp(suffix=".csv", prefix="stratotherm_upload_")
         os.close(fd)
         try:
             file.save(tmp_path)

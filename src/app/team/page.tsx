@@ -1,4 +1,4 @@
-import Team from "@/components/stratovane/team";
+import Team from "@/components/stratotherm/team";
 import { teamData } from "@/lib/content";
 import type { Metadata } from "next";
 import { COMPANY } from "@/lib/brand";
@@ -6,7 +6,7 @@ import { COMPANY } from "@/lib/brand";
 export const metadata: Metadata = {
   title: `Team · ${COMPANY}`,
   description:
-    "The Cryostat Inc. team, mentor and the scientific work the project builds on.",
+    "The CryoStrat Inc. team, mentor and the scientific work the project builds on.",
 };
 
 export default function TeamPage() {

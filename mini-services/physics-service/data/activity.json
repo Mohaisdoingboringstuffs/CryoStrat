@@ -5,8 +5,8 @@
     {
       "date": "2026-12-07",
       "tag": "SITE",
-      "title": "Site v3: Cryostat Inc. startup reframe and redesigned technical shell",
-      "detail": "Public site rebuilt around Cryostat Inc. and the STRATOVANE product story. Added /product, /markets, /proof, /progress, /team and /contact routes, then redesigned the whole site around a diagram-led technical layout with a shared utility bar, editorial typography and one consistent grid. Team and activity data import at build time so those pages work when the Flask service is offline. Unresolved business questions are left off the site instead of shown as placeholders."
+      "title": "Site v3: CryoStrat Inc. startup reframe and redesigned technical shell",
+      "detail": "Public site rebuilt around CryoStrat Inc. and the StratoTherm product story. Added /product, /markets, /proof, /progress, /team and /contact routes, then redesigned the whole site around a diagram-led technical layout with a shared utility bar, editorial typography and one consistent grid. Team and activity data import at build time so those pages work when the Flask service is offline. Unresolved business questions are left off the site instead of shown as placeholders."
     },
     {
       "date": "2026-10-18",
@@ -42,7 +42,7 @@
       "date": "2026-10-17",
       "tag": "DOC",
       "title": "190 C overheating claim traced to its source (DLR 2022)",
-      "detail": "Located and read the DLR report (Beneitez Ortega, elib.dlr.de/187412): -60 to +190 C avionics prediction at 20 km for the UNMITIGATED PDU (anodized aluminum, emissivity 0.15). DLR's own fix: white paint, black paint, conductive plates, heat sinks, i.e., the same passive-control family STRATOVANE proposes."
+      "detail": "Located and read the DLR report (Beneitez Ortega, elib.dlr.de/187412): -60 to +190 C avionics prediction at 20 km for the UNMITIGATED PDU (anodized aluminum, emissivity 0.15). DLR's own fix: white paint, black paint, conductive plates, heat sinks, i.e., the same passive-control family StratoTherm proposes."
     },
     {
       "date": "2026-10-17",
@@ -60,7 +60,7 @@
       "date": "2026-10-15",
       "tag": "EXPERIMENT",
       "title": "Competitor verification: Beihang metamaterial film",
-      "detail": "Fu et al. 2023 verified real: ground tests in Tianjin (6.7 C noon specimen delta) and stratospheric flight experiments with maximum temperature 15.4 C below control. Strongest competing result found, and it is a bonded layer that can delaminate; STRATOVANE is designed to grow the surface instead of gluing it."
+      "detail": "Fu et al. 2023 verified real: ground tests in Tianjin (6.7 C noon specimen delta) and stratospheric flight experiments with maximum temperature 15.4 C below control. Strongest competing result found, and it is a bonded layer that can delaminate; StratoTherm is designed to grow the surface instead of gluing it."
     }
   ]
 }

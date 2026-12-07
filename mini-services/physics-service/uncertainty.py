@@ -160,7 +160,7 @@ def sensitivity(cfg: SimulationConfig, material: Material, altitude_m: float) ->
     tornado = sorted(scaled.items(), key=lambda kv: kv[1], reverse=True)
     top = tornado[0][0]
     rec = {
-        "alpha_solar": "Measure solar reflectance of the actual STRATOVANE sample (spectrophotometer, 0.3-2.5 μm).",
+        "alpha_solar": "Measure solar reflectance of the actual StratoTherm sample (spectrophotometer, 0.3-2.5 μm).",
         "epsilon_IR": "Measure spectral IR emissivity of the actual sample (FTIR, at least 2-25 μm, ideally 2-50 μm).",
         "G_solar": "Record site/aircraft irradiance, solar geometry, and attitude rather than assuming a constant G.",
         "Q_internal": "Measure the actual avionics heat load versus time; scenario watts are not flight data.",

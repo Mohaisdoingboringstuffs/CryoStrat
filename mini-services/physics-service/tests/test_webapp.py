@@ -22,7 +22,7 @@ def test_api_meta(client):
 def test_api_altitude_correctness(client):
     """Verify results match main.py mode 10 (20km, 5m/s, 20W)."""
     payload = {
-        "materials": ["BARE_ALUMINUM_OXIDIZED", "WHITE_REFERENCE_PLACEHOLDER", "STRATOVANE_AAO_LITERATURE"],
+        "materials": ["BARE_ALUMINUM_OXIDIZED", "WHITE_REFERENCE_PLACEHOLDER", "STRATOTHERM_AAO_LITERATURE"],
         "altitude": 20000,
         "wind": 5.0,
         "heat_load": 20.0,
@@ -36,7 +36,7 @@ def test_api_altitude_correctness(client):
     # Bare: 22.98, White: 1.09, AAO: -6.61
     assert abs(res['BARE_ALUMINUM_OXIDIZED']['t_electronics'] - 22.98) < 0.1
     assert abs(res['WHITE_REFERENCE_PLACEHOLDER']['t_electronics'] - 1.09) < 0.1
-    assert abs(res['STRATOVANE_AAO_LITERATURE']['t_electronics'] - (-6.61)) < 0.1
+    assert abs(res['STRATOTHERM_AAO_LITERATURE']['t_electronics'] - (-6.61)) < 0.1
     
     # Energy balance check: Q_rad + Q_conv + Q_solar = Q_internal
     for m in res:
@@ -61,7 +61,7 @@ def test_api_altitude_validation(client):
 def test_mc_job_lifecycle(client):
     """Test Monte Carlo job creation and polling."""
     payload = {
-        "material": "STRATOVANE_AAO_LITERATURE",
+        "material": "STRATOTHERM_AAO_LITERATURE",
         "altitude": 20000,
         "n": 100,
         "seed": 42
@@ -83,7 +83,7 @@ def test_mc_job_lifecycle(client):
 def test_mc_n_cap(client):
     """Ensure n cap is enforced."""
     payload = {
-        "material": "stratovane_aao_literature",
+        "material": "stratotherm_aao_literature",
         "altitude": 20000,
         "n": 20000, # Above limit
         "seed": 42

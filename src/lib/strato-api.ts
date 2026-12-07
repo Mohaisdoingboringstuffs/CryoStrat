@@ -1,4 +1,4 @@
-/** Typed client for the STRATOVANE physics API (proxied via /api/sim). */
+/** Typed client for the StratoTherm physics API (proxied via /api/sim). */
 
 export type MaterialInfo = {
   id: string;
@@ -238,9 +238,9 @@ export const api = {
 
 /** Muted, colorblind-friendly series colors (no neon, no gradients). */
 export const MATERIAL_COLORS: Record<string, string> = {
-  STRATOVANE_AAO_LITERATURE: "#0f3d2e",
+  STRATOTHERM_AAO_LITERATURE: "#0f3d2e",
   AAO_AL_DIAZ_LOBO: "#2f6f5a",
-  STRATOVANE_AAO_MEASURED: "#b7791f",
+  STRATOTHERM_AAO_MEASURED: "#b7791f",
   BARE_ALUMINUM_OXIDIZED: "#17211d",
   BARE_ALUMINUM_POLISHED: "#9aa8a0",
   BARE_ALUMINUM_ROUGH: "#52525b",

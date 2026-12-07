@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Kicker, SectionTitle } from "@/components/stratovane/ui";
-import Activity from "@/components/stratovane/activity";
+import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
+import Activity from "@/components/stratotherm/activity";
 import { activityData } from "@/lib/content";
 import { COMPANY } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: `Progress and roadmap · ${COMPANY}`,
   description:
-    "What Cryostat Inc. has built, what has been benchmarked, what is still missing, and the dated engineering activity log.",
+    "What CryoStrat Inc. has built, what has been benchmarked, what is still missing, and the dated engineering activity log.",
 };
 
 const STATUS_GROUPS = [
@@ -115,10 +115,6 @@ export default function ProgressPage() {
                 </ul>
               </div>
             ))}
-          </div>
-          <div className="caveat mt-5">
-            The next decision is practical: whether the first measured coupon supports an outdoor
-            test and a conversation with a pilot partner.
           </div>
         </section>
 

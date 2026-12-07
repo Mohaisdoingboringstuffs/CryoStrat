@@ -1,4 +1,4 @@
-import Home from "@/components/stratovane/home";
+import Home from "@/components/stratotherm/home";
 
 export default function Page() {
   return <Home />;

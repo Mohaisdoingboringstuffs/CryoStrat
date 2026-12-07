@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""STRATOVANE thermal model CLI.
+"""StratoTherm thermal model CLI.
 
 python main.py
 python main.py --mode 3
@@ -44,10 +44,10 @@ from validation import diaz_lobo_reproduction, FU_2023, AAO_OPTIONAL_A, AAO_OPTI
 
 
 MENU = """
-STRATOVANE thermal model — not a sales tool, not flight-proven
+StratoTherm thermal model — not a sales tool, not flight-proven
 ==============================================================
 1. Literature benchmark (Díaz-Lobo reproduction)
-2. Material comparison (bare / white / STRATOVANE literature AAO)
+2. Material comparison (bare / white / StratoTherm literature AAO)
 3. Altitude simulation (0-20 km, optional arbitrary 0-25 km)
 4. Spectral simulation
 5. Enclosure simulation (multi-node)
@@ -65,14 +65,14 @@ def _trio(cfg: SimulationConfig):
     return {
         "bare_aluminum": mats[cfg.bare_material_id],
         "white_reference": mats[cfg.white_material_id],
-        "stratovane_aao_literature": mats[cfg.stratovane_material_id],
+        "stratotherm_aao_literature": mats[cfg.stratotherm_material_id],
     }
 
 
 def run_benchmark(cfg: SimulationConfig) -> None:
     b = diaz_lobo_reproduction(cfg)
     print(json.dumps({"name": b.name, "reported": b.reported, "modeled": b.modeled, "discrepancy": b.discrepancy, "notes": b.notes}, indent=2))
-    print("\nOptional AAO comparison cases (NOT merged into STRATOVANE):")
+    print("\nOptional AAO comparison cases (NOT merged into StratoTherm):")
     print(AAO_OPTIONAL_A)
     print(AAO_OPTIONAL_B)
     print("\nFu et al. 2023 airship (different material):")
@@ -114,13 +114,13 @@ def answers_20km(rows: list[dict]) -> str:
         return "20 km comparison not present in this run."
     by = {r["material"]: r for r in r20}
     te = {k: v["T_electronics_C"] for k, v in by.items()}
-    adv_bare = te.get("bare_aluminum", np.nan) - te.get("stratovane_aao_literature", np.nan)
-    adv_white = te.get("white_reference", np.nan) - te.get("stratovane_aao_literature", np.nan)
+    adv_bare = te.get("bare_aluminum", np.nan) - te.get("stratotherm_aao_literature", np.nan)
+    adv_white = te.get("white_reference", np.nan) - te.get("stratotherm_aao_literature", np.nan)
     return (
         f"At 20 km (US76 air, scenario heat/wind/solar as configured, literature AAO optics):\n"
         f"- T_elec bare aluminum: {te.get('bare_aluminum'):.2f} C\n"
         f"- T_elec white reference: {te.get('white_reference'):.2f} C\n"
-        f"- T_elec STRATOVANE literature AAO: {te.get('stratovane_aao_literature'):.2f} C\n"
+        f"- T_elec StratoTherm literature AAO: {te.get('stratotherm_aao_literature'):.2f} C\n"
         f"- Advantage vs bare (positive => cooler internals): {adv_bare:.2f} K\n"
         f"- Advantage vs white (positive => cooler internals): {adv_white:.2f} K\n"
         f"These are model predictions with literature optics, not measurements.\n"
@@ -153,8 +153,8 @@ def generate_all(cfg: SimulationConfig) -> None:
         series_s[name] = np.array(ts)
         series_e[name] = np.array(te)
         series_p[name] = np.array(pc)
-    series_adv["vs_bare"] = series_e["bare_aluminum"] - series_e["stratovane_aao_literature"]
-    series_adv["vs_white"] = series_e["white_reference"] - series_e["stratovane_aao_literature"]
+    series_adv["vs_bare"] = series_e["bare_aluminum"] - series_e["stratotherm_aao_literature"]
+    series_adv["vs_white"] = series_e["white_reference"] - series_e["stratotherm_aao_literature"]
     plot_altitude_temperatures(zs, series_s, "Surface temperature (C)", plots / "01_surface_temperature_vs_altitude.png")
     plot_altitude_temperatures(zs, series_e, "Electronics temperature (C)", plots / "02_electronics_temperature_vs_altitude.png")
     plot_altitude_temperatures(zs, series_adv, "Cooling advantage of literature AAO (K)", plots / "05_cooling_advantage_vs_altitude.png")
@@ -179,7 +179,7 @@ def generate_all(cfg: SimulationConfig) -> None:
         )
     plot_vs_x(HEAT_LOAD_SCENARIOS_W, q_series, "Electronics heat (W)", "T_elec (C)", plots / "04_temperature_vs_heat_load.png")
 
-    plot_spectra(cfg, mats["stratovane_aao_literature"], plots)
+    plot_spectra(cfg, mats["stratotherm_aao_literature"], plots)
 
     print("\n--- 24 h ---")
     trans_plots = {}
@@ -187,7 +187,7 @@ def generate_all(cfg: SimulationConfig) -> None:
         tr = simulate_24h(cfg, mat, altitude_m=20000.0)
         trans_plots[name] = tr
         print(f"{name}: min {tr.t_min_c:.1f} C  max {tr.t_max_c:.1f} C  swing {tr.swing_k:.1f} K")
-    plot_transient(trans_plots["stratovane_aao_literature"], plots / "11_24h_enclosure_temperature.png")
+    plot_transient(trans_plots["stratotherm_aao_literature"], plots / "11_24h_enclosure_temperature.png")
     fig_swing_x = list(trans_plots)
     fig_swing_y = [trans_plots[k].swing_k for k in fig_swing_x]
     plot_vs_x(range(len(fig_swing_x)), {"swing_K": np.array(fig_swing_y)}, "material index", "day-night swing (K)", plots / "12_day_night_swing.png")
@@ -218,13 +218,13 @@ def generate_all(cfg: SimulationConfig) -> None:
     plot_vs_x(WIND_SCENARIOS_M_S, w_series, "Wind (m/s) at 0 km", "T_elec (C)", plots / "14_wind_convection_sensitivity.png")
 
     print("\n--- Monte Carlo (10k, broadband) ---")
-    mc = monte_carlo(cfg, mats["stratovane_aao_literature"], 20000.0)
+    mc = monte_carlo(cfg, mats["stratotherm_aao_literature"], 20000.0)
     print(mc.ranking_message)
     plot_mc(mc, plots / "15_monte_carlo.png")
     pd.Series(mc.t_electronics_c, name="T_elec_C").to_csv(out / "csv" / "monte_carlo_T_elec.csv", index=False)
 
     print("\n--- Sensitivity ---")
-    sens = sensitivity(cfg, mats["stratovane_aao_literature"], 20000.0)
+    sens = sensitivity(cfg, mats["stratotherm_aao_literature"], 20000.0)
     print("Tornado:", sens.tornado)
     print(sens.next_experiment)
     plot_tornado(sens, plots / "18_sensitivity_tornado.png")
@@ -248,7 +248,7 @@ def generate_all(cfg: SimulationConfig) -> None:
     ans = answers_20km(rows)
     print("\n" + ans)
     write_report(
-        out / "reports" / "stratovane_report.md",
+        out / "reports" / "stratotherm_report.md",
         cfg_text=json.dumps(
             {
                 "geometry_m": [cfg.geometry.length_m, cfg.geometry.width_m, cfg.geometry.height_m],
@@ -278,7 +278,7 @@ def _rh_point(cfg, mat, rh):
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description="STRATOVANE thermal model")
+    p = argparse.ArgumentParser(description="StratoTherm thermal model")
     p.add_argument("--mode", type=int, default=None)
     p.add_argument("--altitude-km", type=float, default=None)
     p.add_argument("--heat-w", type=float, default=None)
@@ -320,7 +320,7 @@ def main(argv=None) -> int:
         from plotting import plot_spectra
 
         cfg.ensure_output()
-        plot_spectra(cfg, load_materials()[cfg.stratovane_material_id], cfg.output_dir / "plots")
+        plot_spectra(cfg, load_materials()[cfg.stratotherm_material_id], cfg.output_dir / "plots")
         print("Spectral plots written.")
     elif mode == 5:
         run_comparison(cfg, [cfg.environment.altitude_m])
@@ -336,10 +336,10 @@ def main(argv=None) -> int:
         print(f"DATA SOURCE: {met.data_source}")
         print(met)
     elif mode == 8:
-        mc = monte_carlo(cfg, load_materials()[cfg.stratovane_material_id], cfg.environment.altitude_m)
+        mc = monte_carlo(cfg, load_materials()[cfg.stratotherm_material_id], cfg.environment.altitude_m)
         print(mc.ranking_message)
     elif mode == 9:
-        s = sensitivity(cfg, load_materials()[cfg.stratovane_material_id], cfg.environment.altitude_m)
+        s = sensitivity(cfg, load_materials()[cfg.stratotherm_material_id], cfg.environment.altitude_m)
         print(s.tornado)
         print(s.next_experiment)
     elif mode == 10:

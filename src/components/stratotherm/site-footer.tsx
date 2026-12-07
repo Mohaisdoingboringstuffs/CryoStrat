@@ -21,7 +21,7 @@ export default function SiteFooter() {
         <div className="footer-top">
           <div className="footer-brand">
             <Link href="/" className="wordmark wordmark-footer" aria-label={`${COMPANY} home`}>
-              <span>CRYOSTAT</span>
+              <span>CRYOSTRAT</span>
               <i aria-hidden />
               <small style={{ color: "#8fa99a" }}>{TAGLINE}</small>
             </Link>
@@ -68,7 +68,6 @@ export default function SiteFooter() {
             <Link href="/proof#limitations">Limitations</Link>
             <Link href="/contact">Contact</Link>
           </div>
-          <span className="mono">Model v{MODEL_VERSION}</span>
         </div>
       </div>
     </footer>

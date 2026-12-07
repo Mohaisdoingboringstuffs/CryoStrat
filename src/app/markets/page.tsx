@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Kicker, SectionTitle } from "@/components/stratovane/ui";
+import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
 import { CATEGORY, COMPANY, PRODUCT } from "@/lib/brand";
 import { SOURCES } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: `Markets · ${COMPANY}`,
   description:
-    "Cryostat Inc. market focus: high-altitude avionics as the beachhead, adjacent passive-cooling applications as hypotheses, and the evidence still to be produced.",
+    "CryoStrat Inc. market focus: high-altitude avionics as the beachhead, adjacent passive-cooling applications as hypotheses, and the evidence still to be produced.",
 };
 
 const SEGMENTS = [
@@ -180,7 +180,7 @@ export default function MarketsPage() {
         <section>
           <SectionTitle
             eyebrow="Competition"
-            sub="A qualitative comparison, not a measured benchmark. The STRATOVANE row is a concept with literature optics."
+            sub="A qualitative comparison, not a measured benchmark. The StratoTherm row is a concept with literature optics."
           >
             Different approaches, different limits.
           </SectionTitle>
@@ -203,18 +203,6 @@ export default function MarketsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </section>
-
-        <section>
-          <div className="caveat">
-            <strong>What this page does not claim.</strong>
-            <ul className="bullet-list mt-3" style={{ color: "#4d3a08" }}>
-              <li>No customers, letters of intent, pilots or revenue.</li>
-              <li>No market-size estimate or growth rate.</li>
-              <li>No regulatory approval or flight heritage.</li>
-              <li>No claim that adjacent segments are equivalent to aviation.</li>
-            </ul>
           </div>
         </section>
 

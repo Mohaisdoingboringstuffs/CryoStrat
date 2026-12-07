@@ -55,7 +55,7 @@ def load_experiment_csv(path: Path | None = None) -> pd.DataFrame:
     if "example" in Path(path).name.lower():
         df.attrs["data_source"] = (
             "SYNTHETIC EXAMPLE dataset (see data/experiments/README.md); "
-            "NOT a STRATOVANE measurement campaign"
+            "NOT a StratoTherm measurement campaign"
         )
     else:
         df.attrs["data_source"] = str(path)
@@ -109,9 +109,9 @@ def metrics(df: pd.DataFrame, cfg: SimulationConfig | None = None) -> Experiment
             key = {
                 "bare": "BARE_ALUMINUM_OXIDIZED",
                 "white": "WHITE_REFERENCE_PLACEHOLDER",
-                "stratovane": "STRATOVANE_AAO_LITERATURE",
+                "stratotherm": "STRATOTHERM_AAO_LITERATURE",
                 "aao": "AAO_AL_DIAZ_LOBO",
-            }.get(sample.lower(), "STRATOVANE_AAO_LITERATURE")
+            }.get(sample.lower(), "STRATOTHERM_AAO_LITERATURE")
             cfg.environment.irradiance_direct_w_m2 = float(row["irradiance_W_m2"])
             cfg.environment.wind_speed_m_s = float(row["wind_speed_m_s"])
             cfg.environment.relative_humidity_surface = float(row["humidity_percent"]) / 100.0

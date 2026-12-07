@@ -14,7 +14,7 @@ export function Kicker({ children }: { children: ReactNode }) {
   );
 }
 
-/** Cryostat Inc. mark: a finned enclosure with one hot fin. */
+/** CryoStrat Inc. mark: a finned enclosure with one hot fin. */
 export function VaneMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={cn("shrink-0", className)}>

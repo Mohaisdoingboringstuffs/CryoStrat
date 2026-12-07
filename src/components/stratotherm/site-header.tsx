@@ -64,7 +64,7 @@ export default function SiteHeader() {
       <div className="main-nav-wrap">
         <div className="shell main-nav">
           <Link href="/" className="wordmark" aria-label={`${COMPANY} home`}>
-            <span>CRYOSTAT</span>
+            <span>CRYOSTRAT</span>
             <i aria-hidden />
             <small>{TAGLINE}</small>
           </Link>

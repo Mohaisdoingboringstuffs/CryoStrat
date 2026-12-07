@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Kicker, SectionTitle } from "@/components/stratovane/ui";
-import HowItWorks from "@/components/stratovane/how-it-works";
+import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
+import HowItWorks from "@/components/stratotherm/how-it-works";
 import { COMPANY, PRODUCT } from "@/lib/brand";
 import { SOURCES } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: `Product and technology · ${COMPANY}`,
   description:
-    "The Cryostat Inc. passive radiative cooling treatment for aluminum electronics enclosures: how it works, what the literature supports, and what is not yet measured.",
+    "The CryoStrat Inc. passive radiative cooling treatment for aluminum electronics enclosures: how it works, what the literature supports, and what is not yet measured.",
 };
 
 const SPECS = [
@@ -97,12 +97,6 @@ export default function ProductPage() {
             becomes the cooling surface, with no fan, pump or compressor in the cooling path.
           </p>
         </section>
-
-        <div className="caveat">
-          <strong>The first version is not a finished commercial product.</strong> It is a measured
-          pilot on an aluminum enclosure, designed to establish optical performance, durability and
-          a repeatable process.
-        </div>
 
         <section>
           <SectionTitle

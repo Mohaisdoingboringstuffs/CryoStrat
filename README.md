@@ -1,6 +1,6 @@
-# Cryostat Inc. website
+# CryoStrat Inc. website
 
-Public startup site for **Cryostat Inc.**, built around **STRATOVANE**: a passive radiative
+Public startup site for **CryoStrat Inc.**, built around **StratoTherm**: a passive radiative
 cooling treatment for aluminum electronics enclosures. The site includes the product story,
 market focus, a live heat-balance simulator, an honest proof page, a team page and a dated
 activity log. Built for the Conrad Challenge 2026.
@@ -73,7 +73,7 @@ company registration details. Do not replace them with invented facts.
 ## Honesty notes
 
 The model is a preliminary engineering tool, not flight-proven hardware. It is benchmarked
-against one published ground test, not validated against a Cryostat measurement. Convection at
+against one published ground test, not validated against a CryoStrat measurement. Convection at
 altitude is an assumed input and is displayed with every result. Scenario heat loads are
 assumptions. The public limitations are rendered on `/proof` from `src/lib/model-limitations.ts`
 and mirror `KNOWN_LIMITATIONS` in `mini-services/physics-service/app.py`.

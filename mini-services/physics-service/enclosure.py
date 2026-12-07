@@ -111,7 +111,7 @@ def mass_budget(geom: Geometry, alloy: str, material: Material, coating_kg: floa
         m_al + m_aao + coating_kg,
         "AAO mass uses rho_Al2O3*(1-porosity)*thickness*area. "
         "Alternative cooling mass is an ASSUMED 0.5 kg placeholder, not a vendor quote. "
-        "STRATOVANE is not zero-mass; the oxide is thin relative to the box.",
+        "StratoTherm is not zero-mass; the oxide is thin relative to the box.",
     )
 
 

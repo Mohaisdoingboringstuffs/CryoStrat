@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, ArrowUpRight } from "lucide-react";
-import { Kicker, SectionTitle } from "@/components/stratovane/ui";
-import SimulatorLoader from "@/components/stratovane/simulator-loader";
+import { ArrowUpRight } from "lucide-react";
+import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
+import SimulatorLoader from "@/components/stratotherm/simulator-loader";
 import { COMPANY, PRODUCT } from "@/lib/brand";
 import { MODEL_LIMITATIONS } from "@/lib/model-limitations";
 import { SOURCES } from "@/lib/sources";
@@ -10,7 +10,7 @@ import { SOURCES } from "@/lib/sources";
 export const metadata: Metadata = {
   title: `Proof and model · ${COMPANY}`,
   description:
-    "The Cryostat Inc. heat-balance model: default outputs, live simulator, literature benchmark, known limitations, and the tests that have not been done yet.",
+    "The CryoStrat Inc. heat-balance model: default outputs, live simulator, literature benchmark, known limitations, and the tests that have not been done yet.",
 };
 
 const DEFAULT_RESULTS = [
@@ -145,16 +145,6 @@ export default function ProofPage() {
           </p>
         </section>
 
-        <div className="caveat flex gap-3">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          <p>
-            <strong>Read this first.</strong> The model is benchmarked against one published ground
-            test, not validated against a measurement of the team&apos;s own coating. Convection is
-            an assumed input and the largest lever in the result, so the same surface can look
-            excellent or marginal depending on the wind assumption.
-          </p>
-        </div>
-
         <section>
           <SectionTitle
             eyebrow="Default result"
@@ -257,7 +247,7 @@ export default function ProofPage() {
                 tab instead of being tuned away.
               </p>
               <p className="note mt-4">
-                This is a benchmark exercise. It does not establish that a STRATOVANE coating would
+                This is a benchmark exercise. It does not establish that a StratoTherm coating would
                 perform the same way, because no team coating has been measured yet.
               </p>
             </div>

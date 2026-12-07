@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import HowItWorks from "./how-it-works";
-import ThermalField from "./thermal-field";
 import { Kicker, SectionTitle } from "./ui";
 import { COMPANY, PRODUCT } from "@/lib/brand";
 import { SOURCES } from "@/lib/sources";
@@ -157,9 +156,6 @@ export default function Home() {
     <>
       {/* ------------------------------- hero ------------------------------- */}
       <section className="hero">
-        <div className="hero-visual">
-          <ThermalField />
-        </div>
         <div className="shell">
           <div className="hero-content">
             <div className="eyebrow eyebrow-light">
@@ -214,7 +210,6 @@ export default function Home() {
           </div>
         </div>
         <div className="shell hero-caption">
-          <span className="mono">01 / 04</span>
           <span>Stratospheric avionics · 20 km default case</span>
         </div>
       </section>
@@ -443,16 +438,6 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="caveat mt-6">
-            <strong>Read this before the numbers.</strong> This is a model result with literature
-            optical properties. Convection is an assumed input and the largest lever in the result.
-            The site does not claim measured product performance or flight heritage.{" "}
-            <Link href="/proof" className="text-link" style={{ display: "inline-flex", verticalAlign: "baseline" }}>
-              See the full model and limitations
-            </Link>
-            .
-          </div>
-
           <div className="source-grid mt-8">
             {SOURCES.map((source) => (
               <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-card">
@@ -472,7 +457,7 @@ export default function Home() {
         <div className="shell">
           <SectionTitle
             eyebrow="How it compares"
-            sub="A qualitative comparison. The team has not benchmarked every alternative, and this table does not claim measured performance for the STRATOVANE treatment."
+            sub="A qualitative comparison. The team has not benchmarked every alternative, and this table does not claim measured performance for the StratoTherm treatment."
           >
             Different approaches, different trade-offs.
           </SectionTitle>
