@@ -1,42 +1,47 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import SiteHeader from "@/components/stratotherm/site-header";
+import SiteFooter from "@/components/stratotherm/site-footer";
+import { CATEGORY, COMPANY, PRODUCT, TAGLINE } from "@/lib/brand";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "STRATOVANE · Passive Thermal Control for Stratospheric Avionics",
-  description:
-    "Interactive heat-balance simulator for an anodic-alumina-cooled stratospheric avionics enclosure. Verified against CSIC and DLR literature. Conrad Challenge project.",
+  title: `${COMPANY} · ${TAGLINE}`,
+  description: `${COMPANY} is developing ${PRODUCT}, a passive radiative cooling treatment for electronics enclosures. Explore the product, markets, live heat-balance model, literature benchmark and limitations.`,
   keywords: [
-    "STRATOVANE",
-    "radiative cooling",
+    COMPANY,
+    PRODUCT,
+    "passive radiative cooling",
+    "electronics cooling",
+    "thermal management",
     "anodic alumina",
-    "stratospheric",
-    "HALE",
-    "passive thermal control",
     "Conrad Challenge",
+    CATEGORY,
   ],
-  authors: [{ name: "STRATOVANE Team" }],
+  authors: [{ name: COMPANY }],
   openGraph: {
-    title: "STRATOVANE",
+    title: `${COMPANY} · ${TAGLINE}`,
     description:
-      "Passive thermal control for stratospheric avionics. Live physics simulator, team roster and open activity log.",
+      "Passive radiative cooling for electronics. Product, markets, live model and honest limitations.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "STRATOVANE",
-    description: "Passive thermal control for stratospheric avionics.",
+    title: COMPANY,
+    description: TAGLINE,
   },
 };
 
@@ -47,10 +52,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
-        {children}
+      <body className={`${plexSans.variable} ${plexMono.variable} flex min-h-screen flex-col antialiased`}>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
         <Toaster />
       </body>
     </html>

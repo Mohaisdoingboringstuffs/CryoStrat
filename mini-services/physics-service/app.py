@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, send_from_directory, Response
+from flask import Flask, request, jsonify, Response
 import json as _json
 import logging
 import os
@@ -30,12 +30,9 @@ logger = logging.getLogger(__name__)
 
 ROOT_DIR = Path(__file__).resolve().parent
 
-app = Flask(
-    __name__,
-    static_folder=str(ROOT_DIR / 'webapp' / 'static'),
-    template_folder=str(ROOT_DIR / 'webapp' / 'templates'),
-    static_url_path='',
-)
+# The public site is the Next.js frontend. This process is the model API only,
+# so there is no local webapp/static bundle to serve.
+app = Flask(__name__)
 
 # Model Versioning
 def get_git_commit():
@@ -60,6 +57,7 @@ MODEL_DATE = get_git_commit_date()
 # Known limitations as per requirements
 KNOWN_LIMITATIONS = [
     "No validation against measurements - every number is a model output, not flight data",
+    "The enclosure is a lumped three-node heat-balance model, not a CFD simulation. Internal airflow, hot spots and temperature gradients are not resolved",
     "Convection is the single biggest lever at altitude: at 5 m/s and 20 km the flat-plate correlation gives h ~ 4.6 W/m2K, which moves more heat than radiation. A free-floating platform sees less wind; a powered HALE glider sees more. The h value is shown with every result",
     "The DLR +190 C unmitigated anchor is radiation-dominated at DLR's geometry; this model's bare-aluminum cases will NOT reproduce it while convection is on - that difference is the point of the wind slider",
     "Benchmark does not reproduce the paper exactly (peak cooling vs 175 W/m2, deltaT definition mismatch: paper reports vs empty-box reference, not bare-Al contrast)",
@@ -121,7 +119,16 @@ def run_mc_job(job_id, cfg, material, altitude, n, seed):
 
 @app.route('/')
 def index():
-    return send_from_directory(str(ROOT_DIR / 'webapp' / 'static'), 'index.html')
+    """Service root. The website lives in the Next.js app; this is the API."""
+    return jsonify({
+        "service": "StratoTherm physics service",
+        "status": "ok",
+        "version": MODEL_VERSION,
+        "commit": GIT_COMMIT,
+        "date": MODEL_DATE,
+        "meta": "/api/meta",
+        "note": "The public website is served by the Next.js frontend, not this service.",
+    })
 
 def _favicon_ico_bytes(size=16, bgra=(0xFF, 0x6B, 0x1A, 0xFF)):
     px = bytes(bgra) * (size * size)
@@ -156,7 +163,11 @@ def api_meta():
                 "epsilon": m.ir_emissivity,
                 "status": m.status.value if hasattr(m.status, "value") else str(m.status),
             }
+            # The measured-sample entry is a user-input template with no bundled
+            # lab spectrum. Keep it out of the public picker until the team has
+            # real spectrophotometer / FTIR data to attach to it.
             for mid, m in mats.items()
+            if mid != "STRATOTHERM_AAO_MEASURED"
         ],
         "defaults": {
             "altitude": 20000,
@@ -517,7 +528,7 @@ def api_experiment_example():
     met = exp_metrics(df, cfg=cfg)
     return jsonify({
         "metrics": met.__dict__,
-        "data_source": "SYNTHETIC EXAMPLE",
+        "data_source": "SYNTHETIC EXAMPLE DATASET",
         "metadata": {"version": MODEL_VERSION}
     })
 
@@ -532,7 +543,7 @@ def api_experiment_upload():
     try:
         # Save to a system temp dir (NOT the publicly served static folder) and
         # always delete, including on parse failure.
-        fd, tmp_path = tempfile.mkstemp(suffix=".csv", prefix="stratovane_upload_")
+        fd, tmp_path = tempfile.mkstemp(suffix=".csv", prefix="stratotherm_upload_")
         os.close(fd)
         try:
             file.save(tmp_path)

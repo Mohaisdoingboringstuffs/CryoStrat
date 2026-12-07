@@ -35,7 +35,7 @@ DIAZ_LOBO = {
 
 FU_2023 = {
     "deltaT_C": 15.4,
-    "material": "multilayer nanoparticle-polymer metamaterial (NOT STRATOVANE)",
+    "material": "multilayer nanoparticle-polymer metamaterial (NOT StratoTherm)",
     "source": "Fu et al., Adv. Space Res. 72 (2023) 541-551, doi:10.1016/j.asr.2023.03.004",
     "notes": "External stratospheric-airship benchmark only. Do not equate to AAO-Al.",
 }

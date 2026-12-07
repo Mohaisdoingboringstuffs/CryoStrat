@@ -8,7 +8,7 @@ def test_energy_balance_flag_reasonable():
     cfg.environment.radiation_mode = "effective_sky"
     cfg.environment.altitude_m = 20000.0
     cfg.environment.irradiance_direct_w_m2 = 800.0
-    mat = load_materials()["STRATOVANE_AAO_LITERATURE"]
+    mat = load_materials()["STRATOTHERM_AAO_LITERATURE"]
     sol = solve_steady(cfg, mat)
     assert sol.relative_energy_error < 1e-3
     assert sol.q_electronics_w == cfg.electronics.heat_load_w
@@ -21,7 +21,7 @@ def test_night_no_solar():
     cfg.environment.month = 12
     cfg.environment.latitude_deg = 70.0
     cfg.environment.irradiance_direct_w_m2 = None
-    mat = load_materials()["STRATOVANE_AAO_LITERATURE"]
+    mat = load_materials()["STRATOTHERM_AAO_LITERATURE"]
     sol = solve_steady(cfg, mat, altitude_m=20000.0)
     # Polar winter night or not depending on equation; if night, solar=0
     if sol.day_night == "night":
@@ -48,7 +48,7 @@ def test_diaz_lobo_runs():
 def test_mass_not_zero():
     cfg = SimulationConfig()
     cfg.environment.radiation_mode = "effective_sky"
-    mat = load_materials()["STRATOVANE_AAO_LITERATURE"]
+    mat = load_materials()["STRATOTHERM_AAO_LITERATURE"]
     sol = solve_steady(cfg, mat, altitude_m=0.0)
     assert sol.mass.aluminum_kg > 0
     assert sol.mass.aao_kg > 0
@@ -62,7 +62,7 @@ def test_q_env_is_split_energy_balance():
     cfg.environment.radiation_mode = "effective_sky"
     cfg.environment.altitude_m = 20000.0
     cfg.environment.irradiance_direct_w_m2 = 800.0
-    for mid in ("BARE_ALUMINUM_OXIDIZED", "WHITE_REFERENCE_PLACEHOLDER", "STRATOVANE_AAO_LITERATURE"):
+    for mid in ("BARE_ALUMINUM_OXIDIZED", "WHITE_REFERENCE_PLACEHOLDER", "STRATOTHERM_AAO_LITERATURE"):
         mat = load_materials()[mid]
         sol = solve_steady(cfg, mat)
         assert sol.relative_energy_error < 1e-3

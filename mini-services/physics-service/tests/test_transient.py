@@ -9,7 +9,7 @@ def _mins():
     cfg = SimulationConfig()
     mats = load_materials()
     out = {}
-    for mid in ("BARE_ALUMINUM_OXIDIZED", "WHITE_REFERENCE_PLACEHOLDER", "STRATOVANE_AAO_LITERATURE"):
+    for mid in ("BARE_ALUMINUM_OXIDIZED", "WHITE_REFERENCE_PLACEHOLDER", "STRATOTHERM_AAO_LITERATURE"):
         r = simulate_24h(cfg, mats[mid])
         out[mid] = (r, int(np.argmin(r.t_electronics_k)))
     return out
@@ -30,4 +30,4 @@ def test_material_signal_survives_spinup():
     minima = [r.t_min_c for r, _ in result.values()]
     assert len(set(round(m, 3) for m in minima)) == len(minima)
     # AAO should not be identical to bare aluminum.
-    assert abs(result["BARE_ALUMINUM_OXIDIZED"][0].t_min_c - result["STRATOVANE_AAO_LITERATURE"][0].t_min_c) > 0.1
+    assert abs(result["BARE_ALUMINUM_OXIDIZED"][0].t_min_c - result["STRATOTHERM_AAO_LITERATURE"][0].t_min_c) > 0.1

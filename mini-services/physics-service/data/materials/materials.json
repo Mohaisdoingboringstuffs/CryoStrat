@@ -1,5 +1,5 @@
 {
-  "comment": "Optical database. Solar and IR properties are independent. Do not treat literature AAO as a measured STRATOVANE coupon.",
+  "comment": "Optical database. Solar and IR properties are independent. Do not treat literature AAO as a measured StratoTherm coupon.",
   "materials": [
     {
       "id": "BARE_ALUMINUM_POLISHED",
@@ -73,8 +73,8 @@
       "spectral_file": "aao_diaz_lobo_template.csv"
     },
     {
-      "id": "STRATOVANE_AAO_LITERATURE",
-      "name": "STRATOVANE AAO-Al (initialized from Díaz-Lobo literature, NOT measured)",
+      "id": "STRATOTHERM_AAO_LITERATURE",
+      "name": "StratoTherm AAO-Al (initialized from Díaz-Lobo literature, NOT measured)",
       "status": "LITERATURE BENCHMARK",
       "aao_thickness_um": 12,
       "porosity": 0.1,
@@ -84,13 +84,13 @@
       "IR_emissivity": 0.95,
       "uncertainty_solar": 0.05,
       "uncertainty_ir": 0.05,
-      "source": "Initialized from Díaz-Lobo et al. 2023/24. This is NOT a measured STRATOVANE coupon.",
+      "source": "Initialized from Díaz-Lobo et al. 2023/24. This is NOT a measured StratoTherm coupon.",
       "notes": "User may override thickness, porosity, Rsolar, and εIR independently. Morphology is not a fabrication instruction.",
       "spectral_file": "aao_diaz_lobo_template.csv"
     },
     {
-      "id": "STRATOVANE_AAO_MEASURED",
-      "name": "STRATOVANE AAO-Al measured sample",
+      "id": "STRATOTHERM_AAO_MEASURED",
+      "name": "StratoTherm AAO-Al measured sample",
       "status": "USER INPUT",
       "aao_thickness_um": 12,
       "porosity": 0.1,
@@ -99,9 +99,9 @@
       "IR_emissivity": 0.95,
       "uncertainty_solar": 0.1,
       "uncertainty_ir": 0.1,
-      "source": "PLACEHOLDER. No STRATOVANE lab spectrum is bundled. Replace this entry with spectrophotometer/FTIR data.",
+      "source": "PLACEHOLDER. No StratoTherm lab spectrum is bundled. Replace this entry with spectrophotometer/FTIR data.",
       "notes": "Do not cite these numbers as experimental facts.",
-      "spectral_file": "stratovane_measured_placeholder.csv"
+      "spectral_file": "stratotherm_measured_placeholder.csv"
     },
     {
       "id": "AAO_OPTIONAL_RS94",
@@ -112,7 +112,7 @@
       "IR_emissivity": 0.9,
       "uncertainty_solar": 0.05,
       "uncertainty_ir": 0.05,
-      "source": "User-specified optional AAO comparison case (Rsolar~94%, εIR~90%, ~64 W/m2, ~2.6 C). Not merged into STRATOVANE unless selected.",
+      "source": "User-specified optional AAO comparison case (Rsolar~94%, εIR~90%, ~64 W/m2, ~2.6 C). Not merged into StratoTherm unless selected.",
       "notes": "Comparison material only."
     },
     {
@@ -124,7 +124,7 @@
       "IR_emissivity": 0.97,
       "uncertainty_solar": 0.05,
       "uncertainty_ir": 0.03,
-      "source": "User-specified optional AAO comparison (~7.5 K cooling, ~850 W/m2, ~70% RH). Not STRATOVANE.",
+      "source": "User-specified optional AAO comparison (~7.5 K cooling, ~850 W/m2, ~70% RH). Not StratoTherm.",
       "notes": "Comparison material only."
     },
     {

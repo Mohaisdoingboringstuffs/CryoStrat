@@ -1,13 +1,14 @@
-# STRATOVANE — Thermal Model & Website
+# StratoTherm — Thermal Model & Website
 
-Live simulator for the STRATOVANE passive radiative cooling concept
-(anodic porous alumina on a stratospheric avionics enclosure).
+Live simulator for the StratoTherm passive radiative cooling concept
+(anodic porous alumina on a stratospheric avionics enclosure), part of the
+CryoStrat Inc. public site.
 
 ## Architecture
 
 ```
 ┌─ Next.js 16 frontend (TypeScript, Tailwind, shadcn/ui, Recharts)
-│    Home · Simulator · Team · Activity log  —  single-page views
+│    Home · Product · Markets · Proof · Progress · Team · Contact
 │    all model calls go through /api/sim/* (Next route handlers)
 │            │
 │            ▼ proxy (127.0.0.1:5001)
@@ -16,7 +17,7 @@ Live simulator for the STRATOVANE passive radiative cooling concept
      US76 atmosphere · spectral/broadband sky · NOAA solar position
 ```
 
-The physics stays in Python — the validated solver must not be rewritten
+The physics stays in Python — the solver must not be rewritten
 in another language. The frontend is presentation only.
 
 ## Running
@@ -28,8 +29,12 @@ bun run dev          # port 3000
 
 Physics service (this directory):
 ```bash
+# one-time setup
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install -r requirements.txt pytest
+
 ./run.sh             # Flask on 127.0.0.1:5001
-# or: PYTHONPATH=. python3 -m flask --app app run --port 5001
+# or: .venv/bin/python -m flask --app app run --port 5001 --with-threads
 ```
 
 ## API (all JSON, served on :5001, proxied at /api/sim/*)
@@ -66,5 +71,5 @@ No code changes needed:
 ## Tests
 
 ```bash
-PYTHONPATH=. python3 -m pytest tests/    # 40 tests
+.venv/bin/python -m pytest tests/    # 36 tests
 ```

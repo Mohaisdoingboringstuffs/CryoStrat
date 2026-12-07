@@ -96,7 +96,7 @@ class SimulationConfig:
     uncertainty: UncertaintyConfig = field(default_factory=UncertaintyConfig)
     alloy: str = "6061-T6"
     aluminum_finish: str = "oxidized"  # polished | oxidized | rough
-    stratovane_material_id: str = "STRATOVANE_AAO_LITERATURE"
+    stratotherm_material_id: str = "STRATOTHERM_AAO_LITERATURE"
     white_material_id: str = "WHITE_REFERENCE_PLACEHOLDER"
     bare_material_id: str = "BARE_ALUMINUM_OXIDIZED"
     energy_balance_flag: float = 1e-3
