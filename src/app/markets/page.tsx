@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
+import SourceGrid from "@/components/stratotherm/source-grid";
 import { CATEGORY, COMPANY, PRODUCT } from "@/lib/brand";
-import { SOURCES } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: `Markets · ${COMPANY}`,
@@ -210,17 +210,7 @@ export default function MarketsPage() {
           <SectionTitle eyebrow="Sources" sub="The primary scientific anchors for the beachhead.">
             What the market case depends on.
           </SectionTitle>
-          <div className="source-grid">
-            {SOURCES.map((source) => (
-              <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-card">
-                <h3>{source.label}</h3>
-                <p>{source.detail}</p>
-                <span className="source-open">
-                  Open source <ArrowUpRight size={12} aria-hidden />
-                </span>
-              </a>
-            ))}
-          </div>
+          <SourceGrid />
         </section>
 
         <section className="inline-cta">

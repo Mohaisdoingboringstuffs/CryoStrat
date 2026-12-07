@@ -24,7 +24,7 @@
     {
       "id": "rafsan",
       "name": "Rafsan Ahmed",
-      "role": "Team Member",
+      "role": "CTO",
       "initials": "RA",
       "grade": "11th grade",
       "school": "Dhaka Residential Model College",
@@ -33,16 +33,25 @@
     {
       "id": "omera",
       "name": "Omera Fidan",
-      "role": "Team Member",
+      "role": "CRO",
       "initials": "OF",
       "grade": "9th grade",
       "school": "Chattogram Cantonment Public College",
       "links": []
     },
     {
+      "id": "shadid",
+      "name": "Shadid Khan",
+      "role": "CFO",
+      "initials": "SK",
+      "grade": "11th grade",
+      "school": "Dhaka Residential Model College",
+      "links": []
+    },
+    {
       "id": "abul",
       "name": "Abul Hasnat",
-      "role": "Team Member",
+      "role": "CMO",
       "initials": "AH",
       "grade": "11th grade",
       "school": "Cumilla Victoria Government College",
@@ -67,6 +76,36 @@
       "label": "Beihang 2023 (flight-tested film competitor)",
       "detail": "Fu et al., Adv. Space Res. 72 (2023) 541. doi:10.1016/j.asr.2023.03.004",
       "url": "https://doi.org/10.1016/j.asr.2023.03.004"
+    },
+    {
+      "label": "Nanoscale 2021 (AAO fabrication review)",
+      "detail": "Ruiz-Clavijo, Caballero-Calero, Martín-González. Nanoscale 2021, 13, 2227-2265. doi:10.1039/d0nr07582e",
+      "url": "https://doi.org/10.1039/d0nr07582e",
+      "pdf": "/papers/ruiz-clavijo-2021-anodic-alumina-templates.pdf"
+    },
+    {
+      "label": "Adv. Opt. Mater. 2025 (all-day radiative cooling)",
+      "detail": "Díaz-Lobo, Martín-González, Manzano. Adv. Opt. Mater. 2025, 13, 2403158. doi:10.1002/adom.202403158",
+      "url": "https://doi.org/10.1002/adom.202403158",
+      "pdf": "/papers/diaz-lobo-2025-all-day-radiative-cooling.pdf"
+    },
+    {
+      "label": "ACS Appl. Eng. Mater. 2024 (metallic coatings)",
+      "detail": "Díaz-Lobo et al. ACS Appl. Eng. Mater. 2024, 2, 2069-2079. doi:10.1021/acsaenm.4c00245",
+      "url": "https://doi.org/10.1021/acsaenm.4c00245",
+      "pdf": "/papers/diaz-lobo-2024-metallic-coatings.pdf"
+    },
+    {
+      "label": "J. Phys. Chem. C 2022 (pore self-organization)",
+      "detail": "Heinschke, Schneider. J. Phys. Chem. C 2022, 126, 709-715. doi:10.1021/acs.jpcc.1c08775",
+      "url": "https://doi.org/10.1021/acs.jpcc.1c08775",
+      "pdf": "/papers/heinschke-2022-self-organization-porosity.pdf"
+    },
+    {
+      "label": "Nanomaterials 2021 (self-organization review)",
+      "detail": "Pashchanka. Nanomaterials 2021, 11, 2271. doi:10.3390/nano11092271",
+      "url": "https://doi.org/10.3390/nano11092271",
+      "pdf": "/papers/pashchanka-2021-self-organization-review.pdf"
     }
   ]
 }

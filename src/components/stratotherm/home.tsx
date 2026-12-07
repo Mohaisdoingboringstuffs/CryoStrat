@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import HowItWorks from "./how-it-works";
+import SourceGrid from "./source-grid";
 import { Kicker, SectionTitle } from "./ui";
 import { COMPANY, PRODUCT } from "@/lib/brand";
-import { SOURCES } from "@/lib/sources";
 import { MODEL_LIMITATIONS } from "@/lib/model-limitations";
 
 const DEFAULT_RESULTS = [
@@ -438,17 +438,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="source-grid mt-8">
-            {SOURCES.map((source) => (
-              <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-card">
-                <h3>{source.label}</h3>
-                <p>{source.detail}</p>
-                <span className="source-open">
-                  Open source <ArrowUpRight size={12} aria-hidden />
-                </span>
-              </a>
-            ))}
-          </div>
+          <SourceGrid className="mt-8" />
         </div>
       </section>
 
@@ -599,8 +589,9 @@ export default function Home() {
               <div>
                 <h3>Scientific anchors</h3>
                 <p>
-                  CSIC 2024 · DLR 2022 · Beihang 2023. The model is benchmarked against published
-                  work, not validated against the team&apos;s own coating.
+                  CSIC 2024 · DLR 2022 · Beihang 2023, plus five anodic-alumina papers linked with
+                  hosted PDFs. The model is benchmarked against published work, not validated
+                  against the team&apos;s own coating.
                 </p>
               </div>
             </div>

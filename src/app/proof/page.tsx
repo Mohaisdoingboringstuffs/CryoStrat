@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
 import SimulatorLoader from "@/components/stratotherm/simulator-loader";
+import SourceGrid from "@/components/stratotherm/source-grid";
 import { COMPANY, PRODUCT } from "@/lib/brand";
 import { MODEL_LIMITATIONS } from "@/lib/model-limitations";
-import { SOURCES } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: `Proof and model · ${COMPANY}`,
@@ -294,17 +294,7 @@ export default function ProofPage() {
           <SectionTitle eyebrow="Sources" sub="The primary sources the model and public claims depend on.">
             What the model rests on.
           </SectionTitle>
-          <div className="source-grid">
-            {SOURCES.map((source) => (
-              <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-card">
-                <h3>{source.label}</h3>
-                <p>{source.detail}</p>
-                <span className="source-open">
-                  Open source <ArrowUpRight size={12} aria-hidden />
-                </span>
-              </a>
-            ))}
-          </div>
+          <SourceGrid />
         </section>
 
         <section className="inline-cta">

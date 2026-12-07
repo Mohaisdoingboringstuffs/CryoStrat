@@ -126,7 +126,7 @@ export type TeamData = {
   mentor?: Mentor | null;
   members: TeamMember[];
   advisors?: { name: string; role: string }[];
-  anchors: { label: string; detail: string; url: string }[];
+  anchors: { label: string; detail: string; url: string; pdf?: string }[];
   note?: string;
 };
 

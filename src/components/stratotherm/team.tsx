@@ -94,7 +94,7 @@ export default function Team({ data }: { data: TeamData }) {
           >
             The roster.
           </SectionTitle>
-          <div className="grid gap-1 border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="team-grid">
             {data.members.map((m) => (
               <article key={m.id} className="flex flex-col bg-white p-5">
                 <div className="flex items-center gap-3">
@@ -170,15 +170,27 @@ export default function Team({ data }: { data: TeamData }) {
                 <span className="mono text-[11px] text-[var(--line-strong)]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div>
-                  <a
-                    href={a.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[13px] font-medium text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-[var(--amber-deep)]"
-                  >
-                    {a.label}
-                  </a>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <a
+                      href={a.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[13px] font-medium text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-[var(--amber-deep)]"
+                    >
+                      {a.label}
+                    </a>
+                    {a.pdf && (
+                      <a
+                        href={a.pdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--amber-deep)] underline underline-offset-4"
+                      >
+                        PDF
+                      </a>
+                    )}
+                  </div>
                   <p className="mono mt-1 text-[11px] text-[var(--muted-ink)]">{a.detail}</p>
                 </div>
               </li>
