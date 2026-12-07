@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Kicker, SectionTitle } from "@/components/stratotherm/ui";
 import HowItWorks from "@/components/stratotherm/how-it-works";
+import SourceGrid from "@/components/stratotherm/source-grid";
 import { COMPANY, PRODUCT } from "@/lib/brand";
-import { SOURCES } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: `Product and technology · ${COMPANY}`,
@@ -202,17 +202,7 @@ export default function ProductPage() {
           <SectionTitle eyebrow="Sources" sub="The primary scientific sources used on this site.">
             What the work stands on.
           </SectionTitle>
-          <div className="source-grid">
-            {SOURCES.map((source) => (
-              <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-card">
-                <h3>{source.label}</h3>
-                <p>{source.detail}</p>
-                <span className="source-open">
-                  Open source <ArrowUpRight size={12} aria-hidden />
-                </span>
-              </a>
-            ))}
-          </div>
+          <SourceGrid />
         </section>
 
         <section className="inline-cta">
