@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  CATEGORY,
   COMPANY,
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -57,17 +56,6 @@ export default function SiteFooter() {
             <Link href="/markets">Markets and beachhead</Link>
             <Link href="/proof">Live model and limitations</Link>
             <Link href="/progress">Progress and activity log</Link>
-          </div>
-
-          <div className="footer-col">
-            <FooterLabel>Project</FooterLabel>
-            <p>
-              Conrad Challenge 2026
-              <br />
-              {CATEGORY}
-              <br />
-              Student-led · Bangladesh
-            </p>
           </div>
         </div>
 

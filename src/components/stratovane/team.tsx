@@ -17,7 +17,6 @@ export default function Team({ data }: { data: TeamData }) {
           <div>
             <Kicker>Company and team</Kicker>
             <h1>Who is building {PRODUCT}.</h1>
-            <div className="page-meta">Student-led · Dhaka, Bangladesh</div>
           </div>
           <p>
             {COMPANY} is a small student team building {PRODUCT}. The roster, mentor and scientific

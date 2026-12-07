@@ -85,7 +85,6 @@ export default function MarketsPage() {
           <div>
             <Kicker>Markets · {CATEGORY}</Kicker>
             <h1>Start where the physics and the customer problem line up.</h1>
-            <div className="page-meta">Beachhead first · adjacent segments are hypotheses</div>
           </div>
           <p>
             {COMPANY} is not claiming a broad market yet. The current evidence is strongest for

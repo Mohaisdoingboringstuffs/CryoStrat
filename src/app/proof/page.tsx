@@ -137,7 +137,6 @@ export default function ProofPage() {
           <div>
             <Kicker>Proof and limitations</Kicker>
             <h1>A model you can interrogate, not a performance claim.</h1>
-            <div className="page-meta">Live Python heat-balance model · literature optics</div>
           </div>
           <p>
             Everything below is a heat-balance model output unless it is explicitly labelled as

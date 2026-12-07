@@ -1414,15 +1414,6 @@ summary:focus-visible {
   font-size: 15px;
   line-height: 1.6;
 }
-.page-hero .page-meta {
-  margin-top: 18px;
-  color: var(--muted-ink);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 /* Spec table */
 .spec-status {
   display: inline-block;
@@ -1634,7 +1625,7 @@ summary:focus-visible {
 .footer-top {
   min-height: 340px;
   display: grid;
-  grid-template-columns: 2.1fr 1fr 1.2fr 0.9fr;
+  grid-template-columns: 2.1fr 1fr 1.2fr;
   gap: 44px;
   padding: 58px 0 46px;
 }
@@ -1906,7 +1897,7 @@ summary:focus-visible {
     grid-template-columns: 1fr;
   }
   .footer-top {
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
   .footer-brand {
     grid-column: 1 / -1;

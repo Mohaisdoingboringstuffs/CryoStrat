@@ -67,7 +67,6 @@ export default function ProgressPage() {
           <div>
             <Kicker>Progress and roadmap</Kicker>
             <h1>What exists, what is simulated, and what is still a plan.</h1>
-            <div className="page-meta">Dated record · conservative status groups</div>
           </div>
           <p>
             {COMPANY} publishes its engineering record because the difference between a model and a

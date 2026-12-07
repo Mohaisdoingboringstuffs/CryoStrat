@@ -45,7 +45,6 @@ export default function ContactPage() {
           <div>
             <Kicker>Contact</Kicker>
             <h1>Talk to the team behind {PRODUCT}.</h1>
-            <div className="page-meta">Pilot · technical review · support</div>
           </div>
           <p>
             {COMPANY} is looking for a small number of design partners, technical reviewers and

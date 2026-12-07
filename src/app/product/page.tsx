@@ -90,7 +90,6 @@ export default function ProductPage() {
           <div>
             <Kicker>Product and technology</Kicker>
             <h1>A passive radiative cooling treatment for aluminum electronics enclosures.</h1>
-            <div className="page-meta">Model v1.0.0 · literature optics, not measured</div>
           </div>
           <p>
             {COMPANY} is developing {PRODUCT}: a surface treatment that is designed to reflect most
