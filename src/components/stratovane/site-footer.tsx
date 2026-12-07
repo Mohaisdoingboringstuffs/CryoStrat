@@ -7,97 +7,80 @@ import {
   CONTACT_PHONE,
   ENGINEERING_REPO_URL,
   MODEL_VERSION,
+  PRODUCT,
   TAGLINE,
 } from "@/lib/brand";
 
 function FooterLabel({ children }: { children: ReactNode }) {
-  return (
-    <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-      {children}
-    </h3>
-  );
+  return <h3 className="footer-label">{children}</h3>;
 }
-
-const footerLink =
-  "inline-flex min-h-11 items-center text-xs text-zinc-600 underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-orange-700 hover:decoration-orange-600";
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-zinc-200 bg-zinc-50">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <FooterLabel>Model status</FooterLabel>
-            <p className="mt-2 max-w-sm text-xs leading-relaxed text-zinc-500">
+    <footer className="site-footer">
+      <div className="shell">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <Link href="/" className="wordmark wordmark-footer" aria-label={`${COMPANY} home`}>
+              <span>CRYOSTAT</span>
+              <i aria-hidden />
+              <small style={{ color: "#8fa99a" }}>{TAGLINE}</small>
+            </Link>
+            <p>
+              {COMPANY} is developing {PRODUCT}, a passive radiative cooling treatment for aluminum
+              electronics enclosures. The current work is a heat-balance model and a public
+              simulator — not a measured product.
+            </p>
+            <p className="footer-model">
               Preliminary engineering model, not flight-proven. Results use literature optical
               properties and assumed scenario inputs. No measured product performance or flight
-              heritage is claimed.
+              heritage is claimed. Model v{MODEL_VERSION}.
             </p>
-            <p className="mt-2 font-mono text-[11px] text-zinc-400">
-              Model v{MODEL_VERSION} · {COMPANY}
-            </p>
+            <a className="text-link text-link-light" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
           </div>
 
-          <div>
+          <div className="footer-col">
             <FooterLabel>Contact</FooterLabel>
-            <ul className="mt-2 space-y-1.5">
-              <li>
-                <a className={footerLink} href={`mailto:${CONTACT_EMAIL}`}>
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
-              <li>
-                <a className={footerLink} href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>
-                  {CONTACT_PHONE}
-                </a>
-              </li>
-              <li>
-                <Link className={footerLink} href="/contact">
-                  Partner, pilot and investor inquiries
-                </Link>
-              </li>
-            </ul>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Email the team</a>
+            <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>{CONTACT_PHONE}</a>
+            <Link href="/contact">Pilot and review inquiries</Link>
+            <a href={ENGINEERING_REPO_URL} target="_blank" rel="noreferrer">
+              Engineering repository
+            </a>
           </div>
 
-          <div>
+          <div className="footer-col">
             <FooterLabel>Explore</FooterLabel>
-            <ul className="mt-2 space-y-1.5">
-              <li>
-                <Link className={footerLink} href="/product">
-                  Product and technology
-                </Link>
-              </li>
-              <li>
-                <Link className={footerLink} href="/proof">
-                  Live model and limitations
-                </Link>
-              </li>
-              <li>
-                <Link className={footerLink} href="/progress">
-                  Progress and roadmap
-                </Link>
-              </li>
-              <li>
-                <a
-                  className={footerLink}
-                  href={ENGINEERING_REPO_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Engineering repository
-                </a>
-              </li>
-            </ul>
+            <Link href="/product">Product and technology</Link>
+            <Link href="/markets">Markets and beachhead</Link>
+            <Link href="/proof">Live model and limitations</Link>
+            <Link href="/progress">Progress and activity log</Link>
+          </div>
+
+          <div className="footer-col">
+            <FooterLabel>Project</FooterLabel>
+            <p>
+              Conrad Challenge 2026
+              <br />
+              {CATEGORY}
+              <br />
+              Student-led · Bangladesh
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-zinc-200 py-3.5 text-[11px] text-zinc-500">
-          <p>
+        <div className="footer-bottom">
+          <span>
             © 2026 {COMPANY} · {TAGLINE}
-          </p>
-          <p className="font-mono text-[10px] text-zinc-400">
-            Conrad Challenge 2026 · {CATEGORY}
-          </p>
+          </span>
+          <div>
+            <Link href="/proof#glossary">Glossary</Link>
+            <Link href="/proof#limitations">Limitations</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+          <span className="mono">Model v{MODEL_VERSION}</span>
         </div>
       </div>
     </footer>

@@ -36,10 +36,10 @@ export default function SimulatorLoader() {
     return (
       <div className="space-y-3">
         <ErrorNote message={`Live simulator unavailable: ${err}`} />
-        <p className="text-sm leading-relaxed text-zinc-500">
+        <p className="text-[13px] leading-relaxed text-[var(--muted-ink)]">
           The static model outputs and limitations on this page remain available. To use the
           live controls, start the Python physics service from{" "}
-          <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-[12px] text-zinc-700">
+          <code className="bg-[var(--paper)] px-1 py-0.5 font-mono text-[12px] text-[var(--ink)]">
             mini-services/physics-service
           </code>{" "}
           and reload.
@@ -50,7 +50,7 @@ export default function SimulatorLoader() {
 
   if (!meta) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-6 text-sm text-zinc-500">
+      <div className="flex items-center gap-2 border border-[var(--line)] px-4 py-6 text-[13px] text-[var(--muted-ink)]">
         <Spinner />
         Loading model metadata…
       </div>

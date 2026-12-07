@@ -238,16 +238,16 @@ export const api = {
 
 /** Muted, colorblind-friendly series colors (no neon, no gradients). */
 export const MATERIAL_COLORS: Record<string, string> = {
-  STRATOVANE_AAO_LITERATURE: "#ea580c",
-  AAO_AL_DIAZ_LOBO: "#f97316",
-  STRATOVANE_AAO_MEASURED: "#fb923c",
-  BARE_ALUMINUM_OXIDIZED: "#3f3f46",
-  BARE_ALUMINUM_POLISHED: "#a1a1aa",
+  STRATOVANE_AAO_LITERATURE: "#0f3d2e",
+  AAO_AL_DIAZ_LOBO: "#2f6f5a",
+  STRATOVANE_AAO_MEASURED: "#b7791f",
+  BARE_ALUMINUM_OXIDIZED: "#17211d",
+  BARE_ALUMINUM_POLISHED: "#9aa8a0",
   BARE_ALUMINUM_ROUGH: "#52525b",
-  ANODIZED_AL_DLR_2022: "#a16207",
-  WHITE_REFERENCE_PLACEHOLDER: "#9ca3af",
-  AAO_OPTIONAL_RS94: "#059669",
-  AAO_OPTIONAL_EPS97: "#0d9488",
+  ANODIZED_AL_DLR_2022: "#8a5d00",
+  WHITE_REFERENCE_PLACEHOLDER: "#b9c4bc",
+  AAO_OPTIONAL_RS94: "#3f7f68",
+  AAO_OPTIONAL_EPS97: "#7a8f84",
 };
 
 export const materialColor = (id: string) => MATERIAL_COLORS[id] ?? "#71717a";

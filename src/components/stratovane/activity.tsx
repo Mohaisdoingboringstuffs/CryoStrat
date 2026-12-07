@@ -1,5 +1,5 @@
 import type { ActivityData } from "@/lib/strato-api";
-import { Kicker, SectionTitle, TagChip } from "./ui";
+import { TagChip } from "./ui";
 
 /**
  * Static activity log. The entries are imported at build time from
@@ -9,47 +9,40 @@ import { Kicker, SectionTitle, TagChip } from "./ui";
 export default function Activity({ data }: { data: ActivityData }) {
   return (
     <div>
-      <Kicker>Activity log</Kicker>
-      <SectionTitle
-        sub={`Dated engineering record: audits, model changes, verifications and site updates${
-          data.updated ? `. Last updated ${data.updated}.` : "."
-        }`}
-      >
-        Work in the open
-      </SectionTitle>
+      {data.updated ? (
+        <p className="note mb-5">
+          Last updated {data.updated}. {data.note ?? ""}
+        </p>
+      ) : null}
 
-      {data.note && <p className="mb-6 text-xs text-zinc-400">{data.note}</p>}
-
-      <ol className="relative space-y-8 border-l border-zinc-200 pl-6">
+      <ol className="activity-list">
         {data.entries.map((e, i) => (
-          <li key={`${e.date}-${i}`} className="relative">
+          <li key={`${e.date}-${i}`} className="activity-item">
             <span
               aria-hidden
-              className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full border-2 border-white"
+              className="activity-dot"
               style={{
                 backgroundColor:
                   e.tag === "AUDIT"
-                    ? "#18181b"
+                    ? "#0f3d2e"
                     : e.tag === "SIM"
-                      ? "#ea580c"
+                      ? "#b7791f"
                       : e.tag === "DOC"
-                        ? "#047857"
+                        ? "#2f6f5a"
                         : e.tag === "EXPERIMENT"
-                          ? "#f59e0b"
-                          : "#71717a",
+                          ? "#F2A900"
+                          : "#63716a",
               }}
             />
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="activity-meta">
               <TagChip tag={e.tag} />
-              <time className="font-mono text-xs text-zinc-400">{e.date}</time>
+              <time className="activity-date">{e.date}</time>
             </div>
-            <h3 className="mt-1.5 text-sm font-semibold text-zinc-950">{e.title}</h3>
-            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-zinc-600">{e.detail}</p>
+            <h3>{e.title}</h3>
+            <p>{e.detail}</p>
           </li>
         ))}
-        {data.entries.length === 0 && (
-          <li className="text-sm text-zinc-400">No activity entries yet.</li>
-        )}
+        {data.entries.length === 0 && <li className="note">No activity entries yet.</li>}
       </ol>
     </div>
   );

@@ -54,7 +54,7 @@ def load_experiment_csv(path: Path | None = None) -> pd.DataFrame:
         raise ValueError(f"Missing columns: {missing}")
     if "example" in Path(path).name.lower():
         df.attrs["data_source"] = (
-            "SYNTHETIC EXAMPLE placeholder (see data/experiments/README.md); "
+            "SYNTHETIC EXAMPLE dataset (see data/experiments/README.md); "
             "NOT a STRATOVANE measurement campaign"
         )
     else:

@@ -163,7 +163,11 @@ def api_meta():
                 "epsilon": m.ir_emissivity,
                 "status": m.status.value if hasattr(m.status, "value") else str(m.status),
             }
+            # The measured-sample entry is a user-input template with no bundled
+            # lab spectrum. Keep it out of the public picker until the team has
+            # real spectrophotometer / FTIR data to attach to it.
             for mid, m in mats.items()
+            if mid != "STRATOVANE_AAO_MEASURED"
         ],
         "defaults": {
             "altitude": 20000,
@@ -524,7 +528,7 @@ def api_experiment_example():
     met = exp_metrics(df, cfg=cfg)
     return jsonify({
         "metrics": met.__dict__,
-        "data_source": "SYNTHETIC EXAMPLE",
+        "data_source": "SYNTHETIC EXAMPLE DATASET",
         "metadata": {"version": MODEL_VERSION}
     })
 

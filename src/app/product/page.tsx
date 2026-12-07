@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Kicker, PlaceholderBlock, SectionTitle } from "@/components/stratovane/ui";
+import { ArrowUpRight } from "lucide-react";
+import { Kicker, SectionTitle } from "@/components/stratovane/ui";
 import HowItWorks from "@/components/stratovane/how-it-works";
 import { COMPANY, PRODUCT } from "@/lib/brand";
 import { SOURCES } from "@/lib/sources";
@@ -79,156 +80,166 @@ const FAQ = [
     q: "Has it been tested in flight?",
     a: "No flight test is claimed on this site. The current work is a heat-balance model, a literature benchmark and a public simulator. A physical coupon and outdoor test are next steps.",
   },
-  {
-    q: "What is the product you sell?",
-    a: "The first offer is a technical pilot: a treated partner enclosure, measured in a controlled test, with the resulting process documented before any broader product claim.",
-  },
 ];
 
 export default function ProductPage() {
   return (
-    <div className="space-y-14">
-      <section>
-        <Kicker>Product and technology</Kicker>
-        <h1 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-zinc-950 md:text-4xl">
-          A passive radiative cooling treatment for aluminum electronics enclosures.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600">
-          {COMPANY} is developing {PRODUCT}: a surface treatment that is designed to reflect most
-          sunlight and radiate heat through the infrared atmospheric window. The enclosure itself
-          becomes the cooling surface, with no fan, pump or compressor in the cooling path.
-        </p>
-        <div className="mt-5 rounded-md border-l-2 border-orange-500 bg-orange-50/70 px-4 py-3 text-sm leading-relaxed text-orange-950">The first version is not a finished commercial product. It is a measured pilot on an aluminum enclosure, designed to establish optical performance, durability and a repeatable process.</div>
-      </section>
+    <div className="page-shell">
+      <div className="shell stack-sections">
+        <section className="page-hero">
+          <div>
+            <Kicker>Product and technology</Kicker>
+            <h1>A passive radiative cooling treatment for aluminum electronics enclosures.</h1>
+            <div className="page-meta">Model v1.0.0 · literature optics, not measured</div>
+          </div>
+          <p>
+            {COMPANY} is developing {PRODUCT}: a surface treatment that is designed to reflect most
+            sunlight and radiate heat through the infrared atmospheric window. The enclosure itself
+            becomes the cooling surface, with no fan, pump or compressor in the cooling path.
+          </p>
+        </section>
 
-      <section>
-        <SectionTitle sub="A schematic, not a to-scale engineering drawing. The optical values below are literature targets until the team publishes measured data.">
-          How it works
-        </SectionTitle>
-        <HowItWorks />
-      </section>
+        <div className="caveat">
+          <strong>The first version is not a finished commercial product.</strong> It is a measured
+          pilot on an aluminum enclosure, designed to establish optical performance, durability and
+          a repeatable process.
+        </div>
 
-      <section>
-        <SectionTitle sub="Every row is labelled by evidence status. Literature targets are not measurements, and design intent is not a test result.">
-          What the treatment is designed to do
-        </SectionTitle>
-        <div className="overflow-x-auto rounded-lg border border-zinc-200">
-          <table className="w-full min-w-[760px] border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50 text-left text-xs uppercase tracking-wider text-zinc-400">
-                <th className="px-4 py-2.5 font-medium">Property</th>
-                <th className="px-4 py-2.5 font-medium">Value</th>
-                <th className="px-4 py-2.5 font-medium">Status</th>
-                <th className="px-4 py-2.5 font-medium">Note</th>
-              </tr>
-            </thead>
-            <tbody className="text-[13px]">
-              {SPECS.map((spec) => (
-                <tr key={spec.label} className="border-b border-zinc-100 last:border-0">
-                  <td className="px-4 py-2.5 font-medium text-zinc-800">{spec.label}</td>
-                  <td className="px-4 py-2.5 font-mono text-zinc-700">{spec.value}</td>
-                  <td className="px-4 py-2.5">
-                    <span className="rounded-sm bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
-                      {spec.status}
-                    </span>
-                  </td>
-                  <td className="px-4 py-2.5 text-zinc-500">{spec.note}</td>
+        <section>
+          <SectionTitle
+            eyebrow="Mechanism"
+            sub="A schematic, not a to-scale engineering drawing. The optical values below are literature targets until the team publishes measured data."
+          >
+            How it works.
+          </SectionTitle>
+          <HowItWorks />
+        </section>
+
+        <section>
+          <SectionTitle
+            eyebrow="Specification"
+            sub="Every row is labelled by evidence status. Literature targets are not measurements, and design intent is not a test result."
+          >
+            What the treatment is designed to do.
+          </SectionTitle>
+          <div className="table-wrap">
+            <table className="data-table" style={{ minWidth: 760 }}>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                  <th>Note</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {SPECS.map((spec) => (
+                  <tr key={spec.label}>
+                    <td className="cell-strong">{spec.label}</td>
+                    <td className="cell-mono">{spec.value}</td>
+                    <td>
+                      <span className="spec-status">{spec.status}</span>
+                    </td>
+                    <td className="cell-note">{spec.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-5">
-          <h2 className="text-sm font-semibold text-emerald-950">What the team has actually built</h2>
-          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-emerald-900/80">
-            <li>A Python heat-balance model with a public simulator.</li>
-            <li>A literature benchmark against the CSIC ground-test case, with definition mismatches documented rather than tuned away.</li>
-            <li>An open audit log of corrections and assumptions.</li>
-            <li>A qualitative comparison with heat sinks, fans, thermoelectric coolers, liquid cooling, white paint and radiative films.</li>
-          </ul>
-        </div>
-        <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-5">
-          <h2 className="text-sm font-semibold text-amber-950">What is still missing</h2>
-          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-amber-900/80">
-            <li>A physical team coupon or enclosure prototype.</li>
-            <li>Measured solar absorptance or infrared emissivity of the team&apos;s own coating.</li>
-            <li>Outdoor, altitude or flight performance.</li>
-            <li>Durability, manufacturing yield or cost at scale.</li>
-            <li>A customer pilot.</li>
-          </ul>
-        </div>
-      </section>
+        <section>
+          <SectionTitle eyebrow="Evidence status">
+            What exists, and what does not.
+          </SectionTitle>
+          <div className="card-grid-2">
+            <div className="panel" style={{ padding: 28 }}>
+              <h3>What the team has actually built</h3>
+              <ul className="bullet-list mt-4">
+                <li>A Python heat-balance model with a public simulator.</li>
+                <li>
+                  A literature benchmark against the CSIC ground-test case, with definition
+                  mismatches documented rather than tuned away.
+                </li>
+                <li>An open audit log of corrections and assumptions.</li>
+                <li>
+                  A qualitative comparison with heat sinks, fans, thermoelectric coolers, liquid
+                  cooling, white paint and radiative films.
+                </li>
+              </ul>
+            </div>
+            <div className="panel" style={{ padding: 28 }}>
+              <h3>What is still missing</h3>
+              <ul className="bullet-list mt-4">
+                <li>A physical team coupon or enclosure prototype.</li>
+                <li>
+                  Measured solar absorptance or infrared emissivity of the team&apos;s own coating.
+                </li>
+                <li>Outdoor, altitude or flight performance.</li>
+                <li>Durability, manufacturing yield or cost at scale.</li>
+                <li>A customer pilot.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-      <section>
-        <SectionTitle sub="The answers below are deliberately conservative. They describe what is known today, not what the team hopes to prove later.">
-          Questions judges and customers ask
-        </SectionTitle>
-        <div className="divide-y divide-zinc-200 rounded-lg border border-zinc-200">
-          {FAQ.map((item) => (
-            <details key={item.q} className="group px-5 py-4">
-              <summary className="cursor-pointer list-none text-sm font-medium text-zinc-900">
-                <span className="mr-2 text-orange-600">+</span>
-                {item.q}
-              </summary>
-              <p className="mt-2 pl-5 text-sm leading-relaxed text-zinc-600">{item.a}</p>
-            </details>
-          ))}
-        </div>
-        <p className="mt-3 text-sm text-zinc-500">
-          <Link
-            href="/proof#glossary"
-            className="inline-flex min-h-11 items-center font-medium text-zinc-950 underline decoration-zinc-300 underline-offset-2 hover:decoration-orange-600"
+        <section>
+          <SectionTitle
+            eyebrow="Questions"
+            sub="The answers below are deliberately conservative. They describe what is known today, not what the team hopes to prove later."
           >
-            Read the technical glossary
-          </Link>
-          .
-        </p>
-      </section>
+            Questions judges and customers ask.
+          </SectionTitle>
+          <div className="faq">
+            {FAQ.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <p className="note mt-4">
+            <Link href="/proof#glossary" className="text-link">
+              Read the technical glossary <ArrowUpRight size={14} aria-hidden />
+            </Link>
+          </p>
+        </section>
 
-      <section>
-        <SectionTitle sub="The primary scientific sources used on this site.">
-          Sources
-        </SectionTitle>
-        <div className="grid gap-4 md:grid-cols-3">
-          {SOURCES.map((source) => (
-            <a
-              key={source.label}
-              href={source.url}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border border-zinc-200 px-4 py-4 transition-colors hover:border-zinc-400"
-            >
-              <p className="text-sm font-semibold text-zinc-950">{source.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-500">{source.detail}</p>
-            </a>
-          ))}
-        </div>
-      </section>
+        <section>
+          <SectionTitle eyebrow="Sources" sub="The primary scientific sources used on this site.">
+            What the work stands on.
+          </SectionTitle>
+          <div className="source-grid">
+            {SOURCES.map((source) => (
+              <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-card">
+                <h3>{source.label}</h3>
+                <p>{source.detail}</p>
+                <span className="source-open">
+                  Open source <ArrowUpRight size={12} aria-hidden />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
 
-      <section className="rounded-lg bg-zinc-950 px-6 py-8 text-white">
-        <h2 className="text-2xl font-semibold tracking-tight">Interested in a pilot?</h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-300">
-          We are looking for enclosure manufacturers and operators who can help us move from a
-          benchmarked model to a measured prototype.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-11 items-center rounded-md bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-100"
-          >
-            Talk to the team
-          </Link>
-          <Link
-            href="/proof"
-            className="inline-flex min-h-11 items-center rounded-md border border-zinc-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-zinc-500"
-          >
-            Review the model
-          </Link>
-        </div>
-      </section>
+        <section className="inline-cta">
+          <div>
+            <h2>Interested in a pilot?</h2>
+            <p>
+              We are looking for enclosure manufacturers and operators who can help us move from a
+              benchmarked model to a measured prototype.
+            </p>
+          </div>
+          <div className="cta-actions">
+            <Link href="/contact" className="button button-amber">
+              Talk to the team <ArrowUpRight size={16} aria-hidden />
+            </Link>
+            <Link href="/proof" className="button button-ghost-light">
+              Review the model <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

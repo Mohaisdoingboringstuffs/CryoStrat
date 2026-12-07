@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   Bar,
   BarChart,
@@ -40,10 +40,10 @@ const DEFAULT_SELECTED = [
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#ffffff",
-  border: "1px solid #e4e4e7",
-  borderRadius: "8px",
+  border: "1px solid #d8ded9",
+  borderRadius: "0px",
   fontSize: "12px",
-  boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
+  boxShadow: "0 6px 16px rgba(15,61,46,0.08)",
 } as const;
 
 function useDebounced<T>(value: T, ms: number): T {
@@ -56,6 +56,7 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 export default function Simulator({ meta }: Props) {
+  const narrow = useSyncExternalStore(subscribeNarrow, getNarrow, getNarrowOnServer);
   const [altitudeKm, setAltitudeKm] = useState(20);
   const [wind, setWind] = useState(5);
   const [heat, setHeat] = useState(20);
@@ -319,19 +320,19 @@ export default function Simulator({ meta }: Props) {
         <div className="h-[380px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={sweepRows} margin={{ top: 8, right: 24, bottom: 4, left: 0 }}>
-              <CartesianGrid stroke="#f4f4f5" />
+              <CartesianGrid stroke="#e7ece8" />
               <XAxis
                 dataKey="alt"
                 type="number"
                 domain={[0, 25]}
-                tick={{ fontSize: 11, fill: "#71717a" }}
+                tick={{ fontSize: 11, fill: "#63716a" }}
                 tickFormatter={(v: number) => `${v}`}
-                label={{ value: "Altitude (km)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#a1a1aa" }}
+                label={{ value: "Altitude (km)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#7f8c85" }}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "#71717a" }}
+                tick={{ fontSize: 11, fill: "#63716a" }}
                 width={44}
-                label={{ value: "T (°C)", angle: -90, position: "insideLeft", fontSize: 11, fill: "#a1a1aa" }}
+                label={{ value: "T (°C)", angle: -90, position: "insideLeft", fontSize: 11, fill: "#7f8c85" }}
               />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
@@ -346,7 +347,7 @@ export default function Simulator({ meta }: Props) {
               <Line
                 type="monotone"
                 dataKey="Tair"
-                stroke="#a1a1aa"
+                stroke="#7f8c85"
                 strokeWidth={1.5}
                 strokeDasharray="5 4"
                 dot={false}
@@ -400,14 +401,19 @@ export default function Simulator({ meta }: Props) {
               }))}
               margin={{ top: 8, right: 24, bottom: 4, left: 0 }}
             >
-              <CartesianGrid stroke="#f4f4f5" />
-              <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#71717a" }} interval={0} />
-              <YAxis tick={{ fontSize: 11, fill: "#71717a" }} width={44} label={{ value: "W", angle: -90, position: "insideLeft", fontSize: 11, fill: "#a1a1aa" }} />
+              <CartesianGrid stroke="#e7ece8" />
+              <XAxis
+                dataKey="name"
+                interval={0}
+                height={narrow ? 64 : 40}
+                tick={narrow ? <AngledTick /> : <TwoLineTick />}
+              />
+              <YAxis tick={{ fontSize: 11, fill: "#63716a" }} width={44} label={{ value: "W", angle: -90, position: "insideLeft", fontSize: 11, fill: "#7f8c85" }} />
               <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v: number | string, n: string) => [`${fmt(Number(v))} W`, n]} />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
-              <Bar dataKey="Radiation" fill="#3f3f46" />
-              <Bar dataKey="Convection" fill="#a1a1aa" />
-              <Bar dataKey="Absorbed solar" fill="#fdba74" />
+              <Bar dataKey="Radiation" fill="#17211d" />
+              <Bar dataKey="Convection" fill="#7f8c85" />
+              <Bar dataKey="Absorbed solar" fill="#F2A900" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -508,23 +514,23 @@ function TransientPanel({
         <div className="h-[340px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={rows} margin={{ top: 8, right: 24, bottom: 4, left: 0 }}>
-              <CartesianGrid stroke="#f4f4f5" />
+              <CartesianGrid stroke="#e7ece8" />
               <XAxis
                 dataKey="h"
                 type="number"
                 domain={[0, 24]}
                 ticks={[0, 6, 12, 18, 24]}
-                tick={{ fontSize: 11, fill: "#71717a" }}
-                label={{ value: "UTC hour", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#a1a1aa" }}
+                tick={{ fontSize: 11, fill: "#63716a" }}
+                label={{ value: "UTC hour", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#7f8c85" }}
               />
-              <YAxis tick={{ fontSize: 11, fill: "#71717a" }} width={44} label={{ value: "T (°C)", angle: -90, position: "insideLeft", fontSize: 11, fill: "#a1a1aa" }} />
+              <YAxis tick={{ fontSize: 11, fill: "#63716a" }} width={44} label={{ value: "T (°C)", angle: -90, position: "insideLeft", fontSize: 11, fill: "#7f8c85" }} />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
                 formatter={(v: number | string, n: string) => [`${fmt(Number(v))} °C`, legendName(n)]}
                 labelFormatter={(l) => `${Math.floor(Number(l))}:${String(Math.round((Number(l) % 1) * 60)).padStart(2, "0")} UTC`}
               />
               <Legend formatter={legendName} iconType="plainline" wrapperStyle={{ fontSize: "11px" }} />
-              <ReferenceLine y={0} stroke="#dc2626" strokeDasharray="6 4" label={{ value: "0 °C limit", fontSize: 10, fill: "#dc2626", position: "insideBottomRight" }} />
+              <ReferenceLine y={0} stroke="#a03f2e" strokeDasharray="6 4" label={{ value: "0 °C limit", fontSize: 10, fill: "#a03f2e", position: "insideBottomRight" }} />
               {selected.map((mid) => (
                 <Line
                   key={mid}
@@ -583,15 +589,15 @@ function SpectralPanel({ selected }: { selected: string[] }) {
         <div className="h-[320px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={rows} margin={{ top: 8, right: 24, bottom: 12, left: 0 }}>
-              <CartesianGrid stroke="#f4f4f5" />
+              <CartesianGrid stroke="#e7ece8" />
               <XAxis
                 dataKey="lam"
                 type="number"
                 domain={[2, 50]}
-                tick={{ fontSize: 11, fill: "#71717a" }}
-                label={{ value: "Wavelength (µm)", position: "insideBottom", offset: -6, fontSize: 11, fill: "#a1a1aa" }}
+                tick={{ fontSize: 11, fill: "#63716a" }}
+                label={{ value: "Wavelength (µm)", position: "insideBottom", offset: -6, fontSize: 11, fill: "#7f8c85" }}
               />
-              <YAxis domain={[0, 1]} tick={{ fontSize: 11, fill: "#71717a" }} width={40} />
+              <YAxis domain={[0, 1]} tick={{ fontSize: 11, fill: "#63716a" }} width={40} />
               <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v: number | string, n: string) => [fmt(Number(v), 2), legendName(n)]} labelFormatter={(l) => `${l} µm`} />
               <Legend formatter={legendName} iconType="plainline" wrapperStyle={{ fontSize: "11px" }} />
               <ReferenceArea x1={8} x2={13} fill="#e4e4e7" fillOpacity={0.5} stroke="none" />
@@ -700,7 +706,7 @@ function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm:
             <select
               value={activeMaterial}
               onChange={(e) => setMaterial(e.target.value)}
-              className="mt-1 block h-11 w-56 rounded-[3px] border border-zinc-300 bg-white px-2 text-sm text-zinc-900 outline-none transition-colors hover:border-zinc-400 focus:border-zinc-900"
+              className="mt-1 block h-11 w-56 rounded-[3px] border border-[var(--line-strong)] bg-white px-2 text-sm text-[var(--ink)] outline-none transition-colors hover:border-[var(--green)] focus:border-[var(--green)]"
             >
               {materialList.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -756,21 +762,21 @@ function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm:
           <div className="h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={histRows} margin={{ top: 8, right: 24, bottom: 4, left: 0 }}>
-                <CartesianGrid stroke="#f4f4f5" />
+                <CartesianGrid stroke="#e7ece8" />
                 <XAxis
                   dataKey="mid"
-                  tick={{ fontSize: 11, fill: "#71717a" }}
+                  tick={{ fontSize: 11, fill: "#63716a" }}
                   tickFormatter={(v: number) => `${v.toFixed(0)}`}
-                  label={{ value: "T electronics (°C)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#a1a1aa" }}
+                  label={{ value: "T electronics (°C)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#7f8c85" }}
                 />
-                <YAxis tick={{ fontSize: 11, fill: "#71717a" }} width={44} />
+                <YAxis tick={{ fontSize: 11, fill: "#63716a" }} width={44} />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
                   formatter={(v: number | string) => [`${v} samples`, "count"]}
                   labelFormatter={(l) => `${l} °C`}
                 />
-                <Bar dataKey="count" fill="#3f3f46" />
-                <ReferenceLine x={Number(result.result.mean.toFixed(1))} stroke="#ea580c" strokeWidth={1.5} label={{ value: "mean", fontSize: 10, fill: "#ea580c", position: "top" }} />
+                <Bar dataKey="count" fill="#17211d" />
+                <ReferenceLine x={Number(result.result.mean.toFixed(1))} stroke="#b7791f" strokeWidth={1.5} label={{ value: "mean", fontSize: 10, fill: "#b7791f", position: "top" }} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -789,11 +795,11 @@ function UncertaintyPanel({ meta, altitudeKm }: { meta: Meta | null; altitudeKm:
                 data={tornado.tornado.map(([name, v]) => ({ name: name.replace(/_/g, " "), v }))}
                 margin={{ top: 8, right: 24, bottom: 4, left: 60 }}
               >
-                <CartesianGrid stroke="#f4f4f5" />
-                <XAxis type="number" tick={{ fontSize: 11, fill: "#71717a" }} label={{ value: "ΔT (K)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#a1a1aa" }} />
-                <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#71717a" }} width={150} />
+                <CartesianGrid stroke="#e7ece8" />
+                <XAxis type="number" tick={{ fontSize: 11, fill: "#63716a" }} label={{ value: "ΔT (K)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#7f8c85" }} />
+                <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#63716a" }} width={150} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v: number | string) => `${fmt(Number(v), 2)} K`} />
-                <Bar dataKey="v" fill="#ea580c" />
+                <Bar dataKey="v" fill="#b7791f" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -873,13 +879,13 @@ function BenchmarkPanel() {
         <div className="h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={sweepRows} margin={{ top: 8, right: 24, bottom: 4, left: 0 }}>
-              <CartesianGrid stroke="#f4f4f5" />
-              <XAxis dataKey="wind" tick={{ fontSize: 11, fill: "#71717a" }} label={{ value: "wind (m/s)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#a1a1aa" }} />
-              <YAxis tick={{ fontSize: 11, fill: "#71717a" }} width={44} label={{ value: "T (°C)", angle: -90, position: "insideLeft", fontSize: 11, fill: "#a1a1aa" }} />
+              <CartesianGrid stroke="#e7ece8" />
+              <XAxis dataKey="wind" tick={{ fontSize: 11, fill: "#63716a" }} label={{ value: "wind (m/s)", position: "insideBottomRight", offset: -2, fontSize: 11, fill: "#7f8c85" }} />
+              <YAxis tick={{ fontSize: 11, fill: "#63716a" }} width={44} label={{ value: "T (°C)", angle: -90, position: "insideLeft", fontSize: 11, fill: "#7f8c85" }} />
               <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v: number | string, n: string) => [`${fmt(Number(v))} °C`, n]} />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
-              <Line type="monotone" dataKey="AAO" stroke="#ea580c" strokeWidth={2} dot />
-              <Line type="monotone" dataKey="Bare" stroke="#3f3f46" strokeWidth={2} dot />
+              <Line type="monotone" dataKey="AAO" stroke="#b7791f" strokeWidth={2} dot />
+              <Line type="monotone" dataKey="Bare" stroke="#17211d" strokeWidth={2} dot />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -898,7 +904,7 @@ function ExperimentPanel() {
     setErr(null);
     try {
       const d = await api.experimentExample();
-      setResult({ rmse: d.metrics.rmse, bias: d.metrics.bias, n: d.metrics.n, source: "synthetic example (placeholder)" });
+      setResult({ rmse: d.metrics.rmse, bias: d.metrics.bias, n: d.metrics.n, source: "synthetic example dataset" });
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));
     } finally {
@@ -924,7 +930,7 @@ function ExperimentPanel() {
       <ErrorNote message={err} />
       <section className="rounded-lg border border-zinc-200 bg-white px-5 py-4">
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-500">
+          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-[var(--line-strong)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--green)]">
             Upload test CSV
             <input
               type="file"
@@ -992,6 +998,83 @@ const SHORT_NAMES: Record<string, string> = {
 
 export function shortName(id: string) {
   return SHORT_NAMES[id] ?? id.replaceAll("_", " ").toLowerCase();
+}
+
+/** Wrap a chart category label onto at most two lines so narrow charts stay readable. */
+function tickLines(label: string): string[] {
+  const dotted = label.split(" · ");
+  if (dotted.length === 2) return dotted;
+  const parenthetical = label.match(/^(.*?)\s*(\(.*\))$/);
+  if (parenthetical) return [parenthetical[1], parenthetical[2]];
+  const words = label.split(" ");
+  if (words.length < 3) return [label];
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+}
+
+function TwoLineTick({
+  x,
+  y,
+  payload,
+}: {
+  x?: number;
+  y?: number;
+  payload?: { value?: string | number };
+}) {
+  const lines = tickLines(String(payload?.value ?? ""));
+  return (
+    <g transform={`translate(${x ?? 0},${y ?? 0})`}>
+      <text x={0} y={0} dy={13} textAnchor="middle" fill="#63716a" fontSize={10.5}>
+        {lines.map((line, i) => (
+          <tspan key={line} x={0} dy={i === 0 ? 0 : 11}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </g>
+  );
+}
+
+function AngledTick({
+  x,
+  y,
+  payload,
+}: {
+  x?: number;
+  y?: number;
+  payload?: { value?: string | number };
+}) {
+  return (
+    <g transform={`translate(${x ?? 0},${y ?? 0})`}>
+      <text
+        x={0}
+        y={0}
+        dy={12}
+        textAnchor="end"
+        fill="#63716a"
+        fontSize={10}
+        transform="rotate(-28)"
+      >
+        {String(payload?.value ?? "")}
+      </text>
+    </g>
+  );
+}
+
+const NARROW_QUERY = "(max-width: 720px)";
+
+function subscribeNarrow(callback: () => void) {
+  const mq = window.matchMedia(NARROW_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getNarrow() {
+  return window.matchMedia(NARROW_QUERY).matches;
+}
+
+function getNarrowOnServer() {
+  return false;
 }
 
 function legendName(v: string) {

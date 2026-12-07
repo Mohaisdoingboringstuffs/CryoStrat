@@ -6,7 +6,7 @@ import { COMPANY } from "@/lib/brand";
 export const metadata: Metadata = {
   title: `Team · ${COMPANY}`,
   description:
-    "The Cryostat Inc. team, mentor, advisors and the scientific work the project builds on.",
+    "The Cryostat Inc. team, mentor and the scientific work the project builds on.",
 };
 
 export default function TeamPage() {

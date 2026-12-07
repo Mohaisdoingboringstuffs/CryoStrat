@@ -1,12 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { ReactNode, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Uppercase kicker label used above every section title. */
+/** Uppercase kicker label used above section titles. */
 export function Kicker({ children }: { children: ReactNode }) {
   return (
-    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-600">{children}</p>
+    <div className="eyebrow">
+      <span className="eyebrow-marker" aria-hidden />
+      <span>{children}</span>
+    </div>
   );
 }
 
@@ -14,11 +19,11 @@ export function Kicker({ children }: { children: ReactNode }) {
 export function VaneMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={cn("shrink-0", className)}>
-      <rect width="24" height="24" rx="2.5" fill="#09090b" />
-      <path d="M3 13 L13 3" stroke="#fafafa" strokeWidth="1.8" fill="none" />
-      <path d="M7 21 L21 7" stroke="#fafafa" strokeWidth="1.8" fill="none" />
-      <path d="M14 22 L22 14" stroke="#fafafa" strokeWidth="1.8" fill="none" />
-      <path d="M10 16 L16 10" stroke="#f97316" strokeWidth="2.4" fill="none" />
+      <rect width="24" height="24" fill="#0F3D2E" />
+      <path d="M3 13 L13 3" stroke="#f6f8f6" strokeWidth="1.7" fill="none" />
+      <path d="M7 21 L21 7" stroke="#f6f8f6" strokeWidth="1.7" fill="none" />
+      <path d="M14 22 L22 14" stroke="#f6f8f6" strokeWidth="1.7" fill="none" />
+      <path d="M10 16 L16 10" stroke="#F2A900" strokeWidth="2.4" fill="none" />
     </svg>
   );
 }
@@ -103,12 +108,12 @@ export function NumberField({
           }
         }}
         className={cn(
-          "h-11 w-[92px] rounded-[3px] border border-zinc-300 bg-white pr-9 text-right font-mono text-[13px] tabular-nums text-zinc-950 outline-none transition-colors",
-          "hover:border-zinc-400 focus:border-zinc-900 focus:bg-white"
+          "h-11 w-[92px] rounded-none border border-[var(--line-strong)] bg-white pr-9 text-right font-mono text-[13px] tabular-nums text-[var(--ink)] outline-none transition-colors",
+          "hover:border-[var(--green)] focus:border-[var(--green)] focus:shadow-[inset_0_-2px_var(--amber)]"
         )}
       />
       {unit ? (
-        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-medium text-zinc-400">
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-medium text-[var(--muted-ink)]">
           {unit}
         </span>
       ) : null}
@@ -116,11 +121,36 @@ export function NumberField({
   );
 }
 
-export function SectionTitle({ children, sub }: { children: ReactNode; sub?: string }) {
+export function SectionTitle({
+  children,
+  sub,
+  eyebrow,
+  action,
+  actionHref,
+}: {
+  children: ReactNode;
+  sub?: string;
+  eyebrow?: string;
+  action?: string;
+  actionHref?: string;
+}) {
   return (
-    <div className="mb-8">
-      <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">{children}</h2>
-      {sub ? <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-500">{sub}</p> : null}
+    <div className="section-heading">
+      <div>
+        {eyebrow ? (
+          <div className="eyebrow">
+            <span className="eyebrow-marker" aria-hidden />
+            <span>{eyebrow}</span>
+          </div>
+        ) : null}
+        <h2>{children}</h2>
+      </div>
+      {sub ? <p>{sub}</p> : null}
+      {action && actionHref ? (
+        <Link href={actionHref} className="text-link">
+          {action} <ArrowUpRight size={15} aria-hidden />
+        </Link>
+      ) : null}
     </div>
   );
 }
@@ -139,12 +169,14 @@ export function Stat({
 }) {
   return (
     <div>
-      <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-zinc-950">
-        {value}
-        {unit ? <span className="ml-1 text-sm font-normal text-zinc-400">{unit}</span> : null}
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">
+        {label}
       </p>
-      {hint ? <p className="mt-1 text-xs leading-snug text-zinc-500">{hint}</p> : null}
+      <p className="mt-2 text-2xl font-medium tabular-nums tracking-[-0.03em] text-[var(--ink)]">
+        {value}
+        {unit ? <span className="ml-1 text-sm font-normal text-[var(--muted-ink)]">{unit}</span> : null}
+      </p>
+      {hint ? <p className="mt-1 text-xs leading-snug text-[var(--muted-ink)]">{hint}</p> : null}
     </div>
   );
 }
@@ -152,27 +184,11 @@ export function Stat({
 export function MonoStat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="min-w-24">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">{label}</p>
-      <p className="mt-0.5 font-mono text-sm font-medium tabular-nums text-zinc-900">{value}</p>
-      {hint ? <p className="text-[11px] text-zinc-400">{hint}</p> : null}
-    </div>
-  );
-}
-
-/** Inline amber marker for content the team still has to supply. */
-export function Placeholder({ children }: { children: ReactNode }) {
-  return (
-    <span className="rounded-sm bg-amber-100 px-1.5 py-0.5 text-[0.95em] font-medium text-amber-900">
-      {children}
-    </span>
-  );
-}
-
-/** Block-level placeholder for longer missing content. */
-export function PlaceholderBlock({ children }: { children: ReactNode }) {
-  return (
-    <div className="rounded-md border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm leading-relaxed text-amber-900">
-      {children}
+      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-ink)]">
+        {label}
+      </p>
+      <p className="mt-1 font-mono text-sm font-medium tabular-nums text-[var(--ink)]">{value}</p>
+      {hint ? <p className="text-[10px] text-[var(--muted-ink)]">{hint}</p> : null}
     </div>
   );
 }
@@ -180,7 +196,10 @@ export function PlaceholderBlock({ children }: { children: ReactNode }) {
 export function ErrorNote({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+    <div
+      role="alert"
+      className="border-l-[3px] border-[var(--alert)] bg-[#fbeeea] px-4 py-3 text-sm text-[#7c2d1c]"
+    >
       {message}
     </div>
   );
@@ -191,7 +210,7 @@ export function Spinner({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "inline-block h-4 w-4 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-700",
+        "inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--line-strong)] border-t-[var(--green)]",
         className
       )}
     />
@@ -200,17 +219,17 @@ export function Spinner({ className }: { className?: string }) {
 
 export function TagChip({ tag }: { tag: string }) {
   const styles: Record<string, string> = {
-    AUDIT: "bg-zinc-900 text-white",
-    SIM: "bg-orange-600 text-white",
-    DOC: "bg-emerald-700 text-white",
-    SITE: "bg-zinc-500 text-white",
-    EXPERIMENT: "bg-amber-500 text-white",
+    AUDIT: "bg-[var(--green-dark)] text-white",
+    SIM: "bg-[var(--amber)] text-[var(--green-dark)]",
+    DOC: "bg-[var(--green)] text-white",
+    SITE: "bg-[var(--muted-ink)] text-white",
+    EXPERIMENT: "bg-[#b7791f] text-white",
   };
   return (
     <span
       className={cn(
-        "inline-block rounded-sm px-1.5 py-0.5 text-[10px] font-semibold tracking-wider",
-        styles[tag] ?? "bg-zinc-300 text-zinc-800"
+        "inline-block px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.12em]",
+        styles[tag] ?? "bg-[var(--paper)] text-[var(--muted-ink)]"
       )}
     >
       {tag}
@@ -230,14 +249,14 @@ export function ChartFrame({
   right?: ReactNode;
 }) {
   return (
-    <figure className="rounded-lg border border-zinc-200 bg-white">
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 px-4 py-3">
-        <span className="text-sm font-medium text-zinc-800">{title}</span>
+    <figure className="border border-[var(--line)] bg-white">
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
+        <span className="text-[13px] font-semibold text-[var(--ink)]">{title}</span>
         {right}
       </figcaption>
       <div className="px-2 py-3">{children}</div>
       {caption ? (
-        <p className="border-t border-zinc-100 px-4 py-2.5 text-xs leading-relaxed text-zinc-500">
+        <p className="border-t border-[var(--line)] px-4 py-3 text-[11px] leading-relaxed text-[var(--muted-ink)]">
           {caption}
         </p>
       ) : null}
