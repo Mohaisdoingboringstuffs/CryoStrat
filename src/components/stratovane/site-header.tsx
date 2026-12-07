@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { CATEGORY, COMPANY, CONTACT_EMAIL, CONTACT_PHONE, TAGLINE } from "@/lib/brand";
-import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/product", label: "Product" },
@@ -48,7 +47,6 @@ export default function SiteHeader() {
       <div className="utility-bar">
         <div className="shell utility-inner">
           <div className="utility-left">
-            <span className="eyebrow-marker" aria-hidden />
             <span>
               {COMPANY} · Conrad Challenge 2026
             </span>
@@ -82,7 +80,7 @@ export default function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/proof" className="button button-green nav-cta">
+            <Link href="/proof" className="button button-amber nav-cta">
               Live model <ArrowUpRight size={14} aria-hidden />
             </Link>
           </nav>
@@ -118,13 +116,6 @@ export default function SiteHeader() {
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "mr-3 h-1.5 w-1.5",
-                      isActive(item.href) ? "bg-[var(--amber)]" : "bg-transparent"
-                    )}
-                  />
                   {item.label}
                 </Link>
               ))}

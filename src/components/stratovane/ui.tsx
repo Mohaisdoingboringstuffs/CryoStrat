@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 export function Kicker({ children }: { children: ReactNode }) {
   return (
     <div className="eyebrow">
-      <span className="eyebrow-marker" aria-hidden />
       <span>{children}</span>
     </div>
   );
@@ -139,7 +138,6 @@ export function SectionTitle({
       <div>
         {eyebrow ? (
           <div className="eyebrow">
-            <span className="eyebrow-marker" aria-hidden />
             <span>{eyebrow}</span>
           </div>
         ) : null}

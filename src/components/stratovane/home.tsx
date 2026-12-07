@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import HowItWorks from "./how-it-works";
 import ThermalField from "./thermal-field";
 import { Kicker, SectionTitle } from "./ui";
-import { CATEGORY, COMPANY, PRODUCT } from "@/lib/brand";
+import { COMPANY, PRODUCT } from "@/lib/brand";
 import { SOURCES } from "@/lib/sources";
 import { MODEL_LIMITATIONS } from "@/lib/model-limitations";
 
@@ -163,10 +163,7 @@ export default function Home() {
         <div className="shell">
           <div className="hero-content">
             <div className="eyebrow eyebrow-light">
-              <span className="eyebrow-marker" aria-hidden />
-              <span>
-                {COMPANY} · {CATEGORY}
-              </span>
+              <span>{COMPANY}</span>
             </div>
             <h1>Passive radiative cooling for electronics.</h1>
             <p className="hero-lede">
@@ -631,7 +628,6 @@ export default function Home() {
         <div className="shell cta-inner">
           <div>
             <div className="eyebrow">
-              <span className="eyebrow-marker" aria-hidden />
               <span>Work with us</span>
             </div>
             <h2>Pilot, partner or invest in passive cooling.</h2>
